@@ -248,4 +248,371 @@
       padding: 28px;
     }
     .rfq-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
-    .rfq-
+    .rfq-box .desc { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-control:focus { outline: none; border-color: #60a5fa; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-full { width: 100%; margin-top: 6px; white-space: normal; text-align: center; }
+    .copy-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4ade80;
+      display: none;
+    }
+
+    /* Digital Business Card */
+    .biz-card {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .biz-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .biz-name { font-size: 1.18rem; font-weight: 700; color: var(--dark); }
+    .biz-role { font-size: 0.88rem; color: var(--primary); font-weight: 600; }
+    .biz-company { font-size: 0.82rem; color: var(--muted); }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+      gap: 10px;
+    }
+    .info-label { color: var(--muted); flex-shrink: 0; }
+    .info-val { font-weight: 600; color: var(--dark); text-align: right; display: flex; align-items: center; gap: 8px; }
+    .info-val a:hover { color: var(--primary); }
+
+    .btn-copy-id {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--dark);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy-id:hover { background: #e2e8f0; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-call:hover { background: var(--primary-hover); }
+
+    footer {
+      background: #020617;
+      color: #64748b;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 24px 20px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .brand span, .nav-links a.link { display: none; }
+      .grid-2, .grid-3, .contact-grid, .form-row, .card-actions { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 48px 0 56px; }
+      section { padding: 48px 0; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        UNITED AUTOMATION <span>| Industrial Parts</span>
+      </div>
+      <div class="nav-links">
+        <a href="#products" class="link">สินค้าและแบรนด์</a>
+        <a href="#why-us" class="link">บริการของเรา</a>
+        <a href="#industries" class="link">อุตสาหกรรม</a>
+        <a href="#contact" class="btn-nav">ติดต่อ / ขอราคา</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Part of Kian Ho Group &amp; RUH &bull; B2B Industrial Partner</div>
+      <h1>
+        ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล<br />
+        <span>พร้อมทีม Sales Engineer ดูแลหน้างาน</span>
+      </h1>
+      <p>
+        จัดจำหน่ายตลับลูกปืน ซีลอุตสาหกรรม ชุดรางเลื่อน และระบบนิวเมติกส์ของแท้จากแบรนด์ชั้นนำระดับโลก
+        พร้อมบริการเทียบสเปก (Cross-Reference) และหาพาร์ททดแทนเพื่อช่วยลด Downtime เครื่องจักรในโรงงานของคุณ
+      </p>
+      <div class="hero-actions">
+        <a href="https://line.me/R/ti/p/@341qgcyu" target="_blank" class="btn btn-line">
+          ทัก LINE สอบถามสเปก / ขอราคา (@341qgcyu)
+        </a>
+        <a href="tel:0616191541" class="btn btn-outline">
+          โทร: 061-619-1541
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Products & Brands -->
+  <section id="products">
+    <div class="container">
+      <h2 class="section-title">กลุ่มสินค้าและแบรนด์ที่ดูแล</h2>
+      <p class="section-sub">สินค้าของแท้มีมาตรฐานรองรับ พร้อมให้คำปรึกษาการเลือกใช้งานตามสภาวะเครื่องจักร</p>
+
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" onclick="filterProducts('all', this)">ทั้งหมด</button>
+        <button class="tab-btn" onclick="filterProducts('bearings', this)">ตลับลูกปืน</button>
+        <button class="tab-btn" onclick="filterProducts('seals', this)">ซีลอุตสาหกรรม</button>
+        <button class="tab-btn" onclick="filterProducts('linear', this)">ชุดรางเลื่อนและเพลา</button>
+        <button class="tab-btn" onclick="filterProducts('pneumatics', this)">ระบบลมและฮีตเตอร์</button>
+      </div>
+
+      <div class="grid-2" id="productGrid">
+        <div class="card product-item" data-category="bearings">
+          <h3>1. ตลับลูกปืน (Bearings)</h3>
+          <p>รองรับงานความเร็วรอบสูง งานรับโหลดหนัก และงานทนความร้อน/สารเคมีในสายการผลิต</p>
+          <div class="tags">
+            <span class="tag">NSK</span>
+            <span class="tag">IKO</span>
+            <span class="tag">INA / FAG</span>
+            <span class="tag">NTN</span>
+            <span class="tag">Koyo</span>
+            <span class="tag">DAIDO METAL</span>
+            <span class="tag">UBC</span>
+          </div>
+        </div>
+
+        <div class="card product-item" data-category="seals">
+          <h3>2. ซีลอุตสาหกรรม (Seals)</h3>
+          <p>ออยล์ซีล โอริง และซีลไฮดรอลิก/นิวเมติกส์ เพื่อป้องกันการรั่วซึมและยืดอายุเครื่องจักร</p>
+          <div class="tags">
+            <span class="tag">NOK</span>
+            <span class="tag">Hallite</span>
+            <span class="tag">SAKAGAMI</span>
+            <span class="tag">KHS</span>
+            <span class="tag">Parker</span>
+          </div>
+        </div>
+
+        <div class="card product-item" data-category="linear">
+          <h3>3. ชุดรางเลื่อนและเพลา (Linear Motion)</h3>
+          <p>ลิเนียร์ไกด์ บอลสกรู และเพลาชุบแข็งสำหรับงานออโตเมชั่นที่ต้องการความแม่นยำสูง</p>
+          <div class="tags">
+            <span class="tag">IKO</span>
+            <span class="tag">KURODA JENATEC</span>
+            <span class="tag">WON SHAFT</span>
+          </div>
+        </div>
+
+        <div class="card product-item" data-category="pneumatics">
+          <h3>4. ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)</h3>
+          <p>กระบอกลม โซลินอยด์วาล์ว ชุดกรองลม และฮีตเตอร์ทำความร้อนในกระบวนการผลิต</p>
+          <div class="tags">
+            <span class="tag">AirTAC</span>
+            <span class="tag">SAKAGUCHI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why-us" class="section-white">
+    <div class="container">
+      <h2 class="section-title">ทำไมลูกค้าโรงงานถึงเลือกทำงานกับเรา</h2>
+      <p class="section-sub">ดูแลครบตั้งแต่การเทียบสเปกหน้างาน ไปจนถึงเอกสารจัดซื้อสำหรับองค์กร</p>
+
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>เทียบสเปกและหาพาร์ททดแทน</h3>
+          <p>หากอะไหล่เดิมเลิกผลิต (Obsolete) หรือรอของนาน สามารถช่วยทำ Cross-Reference เทียบรุ่นที่ขนาดและสเปกตรงกันเพื่อลดเวลาหยุดเครื่อง</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>เข้าดูหน้างานและวัดขนาดจริง</h3>
+          <p>พร้อมเข้าพบที่โรงงานเพื่อดูตัวอย่างชิ้นงานจริง วิเคราะห์สาเหตุการสึกหรอ และแนะนำรุ่นที่เหมาะสมกับหน้างานมากที่สุด</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>เอกสารจัดซื้อ B2B ครบถ้วน</h3>
+          <p>ออกใบเสนอราคารวดเร็ว รองรับการเปิด PO ออกใบกำกับภาษีเต็มรูปแบบ และเงื่อนไขเครดิตเทอมตามนโยบายบริษัท</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries">
+    <div class="container">
+      <h2 class="section-title">กลุ่มอุตสาหกรรมที่เรารองรับ</h2>
+      <p class="section-sub">พร้อมสนับสนุนอะไหล่ซ่อมบำรุง (MRO) และชิ้นส่วนประกอบเครื่องจักร (OEM)</p>
+      <div class="grid-4">
+        <div class="industry-box">อาหารและเครื่องดื่ม</div>
+        <div class="industry-box">ชิ้นส่วนยานยนต์</div>
+        <div class="industry-box">บรรจุภัณฑ์และสิ่งพิมพ์</div>
+        <div class="industry-box">เครื่องจักรและออโตเมชั่น</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Quick RFQ -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <!-- Quick RFQ Generator -->
+      <div class="rfq-box">
+        <h2>ส่งข้อมูลขอใบเสนอราคาด่วน (Quick RFQ)</h2>
+        <p class="desc">กรอกรหัสสินค้าหรือสเปกคร่าวๆ แล้วกดคัดลอกข้อความส่งเข้า LINE ได้ทันที</p>
+
+        <div class="form-group">
+          <label for="rfqPart">รหัสสินค้า (Part Number) หรือขนาดที่ต้องการ</label>
+          <input type="text" id="rfqPart" class="form-control" placeholder="เช่น 6205-2RS, NOK Oil Seal 30x50x8" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rfqBrand">แบรนด์ (ถ้ามี)</label>
+            <input type="text" id="rfqBrand" class="form-control" placeholder="เช่น NSK, IKO, AirTAC" />
+          </div>
+          <div class="form-group">
+            <label for="rfqQty">จำนวน</label>
+            <input type="text" id="rfqQty" class="form-control" placeholder="เช่น 10 ชิ้น" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rfqCompany">ชื่อผู้ติดต่อ / บริษัท</label>
+          <input type="text" id="rfqCompany" class="form-control" placeholder="เช่น คุณสมชาย (บจก. ...)" />
+        </div>
+
+        <button type="button" onclick="copyRFQ()" class="btn btn-line btn-full">
+          คัดลอกข้อความขอราคา เพื่อส่งทาง LINE
+        </button>
+        <div id="rfqFeedback" class="copy-feedback">คัดลอกข้อความแล้ว! สามารถนำไปวางส่งใน LINE @341qgcyu ได้เลยครับ</div>
+      </div>
+
+      <!-- Digital Business Card -->
+      <div class="biz-card">
+        <div class="biz-header">
+          <div class="avatar">สุ</div>
+          <div>
+            <div class="biz-name">สุภัสสรา (แจม)</div>
+            <div class="biz-role">Sales Engineer</div>
+            <div class="biz-company">บริษัท ยูไนเต็ด ออโตเมชั่น จำกัด (United Automation)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">โทรศัพท์</span>
+          <span class="info-val"><a href="tel:0616191541">061-619-1541</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">LINE OA</span>
+          <span class="info-val">
+            @341qgcyu
+            <button type="button" class="btn-copy-id" onclick="copyLineId(this)">คัดลอก</button>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">สำนักงาน</span>
+          <span class="info-val">บางนา - ลาซาล กรุงเทพฯ</span>
+        </div>
+
+        <div class="card-actions">
+          <a href="https://line.me/R/ti/p/@341qgcyu" target="_blank" class="btn btn-line">แอด LINE</a>
+          <a href="tel:0616191541" class="btn btn-call">โทรออกทันที</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 United Automation Co., Ltd. &bull; Sales Engineer Portal (Supassara)
+  </footer>
+
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function copyLineId(btn) {
+      navigator.clipboard.writeText('@341qgcyu').then(() => {
+        btn.textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => { btn.textContent = 'คัดลอก'; }, 2000);
+      });
+    }
+
+    function copyRFQ() {
+      const part = document.getElementById('rfqPart').value.trim() || '-';
+      const brand = document.getElementById('rfqBrand').value.trim() || 'ไม่ระบุ / เทียบสเปกได้';
+      const qty = document.getElementById('rfqQty').value.trim() || '-';
+      const company = document.getElementById('rfqCompany').value.trim() || '-';
+
+      const msg =
+        `สอบถามราคา / เช็กสต็อก (United Automation)
+` +
+        `• รหัสสินค้า/สเปก: ${part}
+` +
+        `• แบรนด์: ${brand}
+` +
+        `• จำนวน: ${qty}
+` +
+        `• ผู้ติดต่อ/บริษัท: ${company}`;
+
+      navigator.clipboard.writeText(msg).then(() => {
+        const fb = document.getElementById('rfqFeedback');
+        fb.style.display = 'block';
+        setTimeout(() => { fb.style.display = 'none'; }, 4000);
+      });
+    }
+  </script>
+</body>
+</html>
