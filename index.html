@@ -1,774 +1,619 @@
 <!DOCTYPE html>
-<html lang="th" class="scroll-smooth">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>United Automation | B2B Industrial Parts & Sales Engineer Portal</title>
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: IBM Plex Sans Thai -->
+  <title>United Automation | สุภัสสรา (Sales Engineer)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind Custom Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
-          },
-          colors: {
-            navy: '#0f172a',
-            engblue: '#1d4ed8',
-            linegreen: '#06C755',
-            linegreenhover: '#05b34c',
-          }
-        }
-      }
-    }
-  </script>
   <style>
-    body {
-      font-family: 'IBM Plex Sans Thai', sans-serif;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --line: #06C755;
+      --line-hover: #05b34c;
     }
-    /* Subtle grid pattern for hero industrial aesthetic */
-    .hero-grid {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 24px 24px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--dark);
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-left: 6px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .nav-links a.link { color: var(--muted); transition: color 0.2s; }
+    .nav-links a.link:hover { color: var(--primary); }
+    .btn-nav {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { background: var(--primary-hover); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 64px 0 72px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .hero h1 span { color: #60a5fa; }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-line { background: var(--line); color: #fff; box-shadow: 0 6px 18px rgba(6, 199, 85, 0.25); }
+    .btn-line:hover { background: var(--line-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-title { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 28px; }
+
+    /* Filter Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Cards Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 { font-size: 1.08rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: #f1f5f9;
+      color: #334155;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Why Us */
+    .feature-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .feature-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .feature-card h3 { font-size: 1.02rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Industries */
+    .industry-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--dark);
+    }
+
+    /* Contact & Quick RFQ */
+    .contact-section {
+      background: var(--dark);
+      color: #fff;
+      padding: 68px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .rfq-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .rfq-box h2 { font-size: 1.45rem; margin-bottom: 6px; }
+    .rfq-box .desc { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 20px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.7);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-control:focus { outline: none; border-color: #60a5fa; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn-full { width: 100%; margin-top: 6px; }
+    .copy-feedback {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4ade80;
+      display: none;
+    }
+
+    /* Digital Business Card */
+    .biz-card {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    .biz-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .biz-name { font-size: 1.18rem; font-weight: 700; color: var(--dark); }
+    .biz-role { font-size: 0.88rem; color: var(--primary); font-weight: 600; }
+    .biz-company { font-size: 0.82rem; color: var(--muted); }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.92rem;
+      gap: 10px;
+    }
+    .info-label { color: var(--muted); }
+    .info-val { font-weight: 600; color: var(--dark); text-align: right; }
+    .info-val a:hover { color: var(--primary); }
+
+    .btn-copy-id {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--dark);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .btn-copy-id:hover { background: #e2e8f0; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-call:hover { background: var(--primary-hover); }
+
+    footer {
+      background: #020617;
+      color: #64748b;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 24px 20px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 768px) {
+      .brand span, .nav-links a.link { display: none; }
+      .grid-2, .grid-3, .contact-grid, .form-row, .card-actions { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 48px 0 56px; }
+      section { padding: 48px 0; }
+      .hero-actions .btn { width: 100%; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-  <!-- ==================== 1. STICKY NAVBAR ==================== -->
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-18">
-        <!-- Brand Logo & Title -->
-        <a href="#" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-lg bg-navy flex items-center justify-center text-white font-bold text-sm tracking-wider shadow-sm group-hover:bg-engblue transition">
-            UA
-          </div>
-          <div class="leading-tight">
-            <span class="font-bold text-navy text-base sm:text-lg tracking-tight block">UNITED AUTOMATION</span>
-            <span class="text-[11px] sm:text-xs font-medium text-engblue block -mt-0.5">Industrial Parts & Solutions</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Links -->
-        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-          <a href="#products" class="hover:text-engblue transition">กลุ่มสินค้า</a>
-          <a href="#why-us" class="hover:text-engblue transition">จุดเด่นบริการ</a>
-          <a href="#industries" class="hover:text-engblue transition">อุตสาหกรรม</a>
-          <a href="#rfq" class="bg-engblue hover:bg-blue-800 text-white px-4 py-2.5 rounded-xl font-semibold transition shadow-sm">
-            ขอใบเสนอราคา
-          </a>
-        </div>
-
-        <!-- Mobile CTA & Menu Button -->
-        <div class="flex md:hidden items-center gap-2">
-          <a href="#rfq" class="bg-engblue text-white text-xs font-semibold px-3 py-2 rounded-lg">
-            ขอราคา
-          </a>
-          <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        UNITED AUTOMATION <span>| Industrial Parts</span>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
-      <a href="#products" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">กลุ่มสินค้าและแบรนด์</a>
-      <a href="#why-us" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">จุดเด่นบริการ</a>
-      <a href="#industries" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">กลุ่มอุตสาหกรรม</a>
-      <a href="#rfq" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-engblue bg-blue-50">ติดต่อเซลล์ / ขอใบเสนอราคา</a>
+      <div class="nav-links">
+        <a href="#products" class="link">สินค้าและแบรนด์</a>
+        <a href="#why-us" class="link">บริการของเรา</a>
+        <a href="#industries" class="link">อุตสาหกรรม</a>
+        <a href="#contact" class="btn-nav">ติดต่อ / ขอราคา</a>
+      </div>
     </div>
   </nav>
 
-  <!-- ==================== 2. HERO SECTION ==================== -->
-  <header class="bg-navy text-white relative overflow-hidden">
-    <div class="absolute inset-0 hero-grid pointer-events-none"></div>
-    <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10">
-      <div class="max-w-3xl">
-        <!-- Credibility Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-medium mb-6">
-          <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-          Part of Kian Ho Group &amp; RUH | B2B Industrial Solutions
-        </div>
-
-        <!-- Headline -->
-        <h1 class="text-3xl sm:text-5xl font-bold leading-tight tracking-tight mb-5">
-          ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล
-          <span class="text-blue-400 block mt-1">พร้อมทีม Sales Engineer ดูแลหน้างาน</span>
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
-          ผู้จัดจำหน่ายตลับลูกปืน ซีลอุตสาหกรรม ชุดรางเลื่อน และระบบนิวเมติกส์ของแท้จากแบรนด์ชั้นนำระดับโลก 
-          พร้อมบริการเทียบสเปก (Cross-Reference) และหาอะไหล่ทดแทนเพื่อช่วยลด Downtime เครื่องจักรในโรงงานของคุณ
-        </p>
-
-        <!-- Primary Action Buttons -->
-        <div class="flex flex-col sm:flex-row gap-3.5">
-          <!-- ลิงก์ LINE จริง -->
-          <a href="https://line.me/ti/p/~jammysupassara" target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-center gap-2.5 bg-linegreen hover:bg-linegreenhover text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-lg shadow-green-900/20">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-            </svg>
-            <span>ทัก LINE สอบถามสเปก / ขอราคา</span>
-          </a>
-
-          <!-- เบอร์โทรจริง -->
-          <a href="tel:0616191541"
-             class="inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span>โทร 061-619-1541</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Trust Stats Bar -->
-      <div class="mt-12 pt-8 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-        <div class="flex items-center gap-3.5 bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl">
-          <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-          </div>
-          <div>
-            <p class="font-semibold text-white text-sm">แบรนด์ชั้นนำระดับโลก 15+ แบรนด์</p>
-            <p class="text-xs text-slate-400">สินค้าของแท้มาตรฐานโรงงาน</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3.5 bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl">
-          <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-            </svg>
-          </div>
-          <div>
-            <p class="font-semibold text-white text-sm">บริการเทียบสเปก &amp; Cross-Reference</p>
-            <p class="text-xs text-slate-400">ช่วยหาพาร์ททดแทนลดเวลาหยุดเครื่อง</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-3.5 bg-slate-800/50 border border-slate-700/60 p-4 rounded-xl">
-          <div class="w-10 h-10 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <div>
-            <p class="font-semibold text-white text-sm">รองรับเอกสารจัดซื้อ B2B ครบวงจร</p>
-            <p class="text-xs text-slate-400">ใบเสนอราคาไว ออกใบกำกับภาษีเต็มรูปแบบ</p>
-          </div>
-        </div>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Part of Kian Ho Group &amp; RUH • B2B Industrial Partner</div>
+      <h1>
+        ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล<br />
+        <span>พร้อมทีม Sales Engineer ดูแลหน้างาน</span>
+      </h1>
+      <p>
+        จัดจำหน่ายตลับลูกปืน ซีลอุตสาหกรรม ชุดรางเลื่อน และระบบนิวเมติกส์ของแท้จากแบรนด์ชั้นนำระดับโลก
+        พร้อมบริการเทียบสเปก (Cross-Reference) และหาพาร์ททดแทนเพื่อช่วยลด Downtime เครื่องจักรในโรงงานของคุณ
+      </p>
+      <div class="hero-actions">
+        <a href="https://line.me/ti/p/~jammysupassara" target="_blank" class="btn btn-line">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 5.82 2 10.52c0 4.21 3.73 7.73 8.77 8.4.34.07.8.23.92.52.1.27.07.68.03.95l-.15.89c-.05.27-.21 1.05.92.57 1.13-.48 6.1-3.59 8.32-6.14C22.4 13.97 22 12.3 22 10.52 22 5.82 17.52 2 12 2z"/>
+          </svg>
+          <span>ทัก LINE สอบถามสเปก / ขอราคา</span>
+        </a>
+        <a href="tel:0616191541" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>โทร: 061-619-1541</span>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- ==================== 3. PRODUCT CATEGORIES & BRANDS ==================== -->
-  <section id="products" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <div>
-        <span class="text-engblue font-semibold text-xs sm:text-sm uppercase tracking-wider">Authorized Brands &amp; Core Products</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">กลุ่มสินค้าและแบรนด์ที่ดูแล</h2>
-        <p class="text-slate-600 text-sm sm:text-base mt-1.5">เลือกดูตามหมวดหมู่สินค้า หรือกดสอบถามสเปกเพื่อให้วิศวกรช่วยเช็กสต็อกและราคา</p>
-      </div>
-    </div>
+  <!-- Products & Brands -->
+  <section id="products">
+    <div class="container">
+      <h2 class="section-title">กลุ่มสินค้าและแบรนด์ที่ดูแล</h2>
+      <p class="section-sub">สินค้าของแท้มีมาตรฐานรองรับ พร้อมให้คำปรึกษาการเลือกใช้งานตามสภาวะเครื่องจักร</p>
 
-    <!-- Interactive Filter Tabs -->
-    <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="กรองหมวดหมู่สินค้า">
-      <button type="button" data-filter="all" class="filter-tab active bg-navy text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
-        ทั้งหมด
-      </button>
-      <button type="button" data-filter="bearings" class="filter-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">
-        ตลับลูกปืน (Bearings)
-      </button>
-      <button type="button" data-filter="seals" class="filter-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">
-        ซีล (Seals)
-      </button>
-      <button type="button" data-filter="linear" class="filter-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">
-        รางเลื่อนและเพลา (Linear)
-      </button>
-      <button type="button" data-filter="pneumatics" class="filter-tab bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl text-sm font-medium transition">
-        ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)
-      </button>
-    </div>
-
-    <!-- Product Cards Grid -->
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      
-      <!-- Card 1: Bearings -->
-      <article data-category="bearings" class="product-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-engblue flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9" stroke-width="2"></circle>
-                  <circle cx="12" cy="12" r="4" stroke-width="2"></circle>
-                  <circle cx="12" cy="5.5" r="1" fill="currentColor"></circle>
-                  <circle cx="12" cy="18.5" r="1" fill="currentColor"></circle>
-                  <circle cx="5.5" cy="12" r="1" fill="currentColor"></circle>
-                  <circle cx="18.5" cy="12" r="1" fill="currentColor"></circle>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-navy">ตลับลูกปืน (Bearings)</h3>
-                <span class="text-xs font-medium text-slate-500">Ball, Roller, Needle &amp; Plain Bearings</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">
-            รองรับงานความเร็วรอบสูง งานรับโหลดหนัก งานทนความร้อน/สารเคมี รวมถึงบูชและตลับลูกปืนสำหรับเครื่องจักรอุตสาหกรรมทุกประเภท
-          </p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">NSK</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">IKO</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">INA / FAG</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">NTN</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">Koyo</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">DAIDO METAL</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">UBC</span>
-          </div>
-        </div>
-        <button type="button" onclick="selectCategoryAndScroll('ตลับลูกปืน (Bearings)')"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-blue-50 text-engblue border border-slate-200 hover:border-blue-200 text-sm font-semibold transition flex items-center justify-center gap-2">
-          <span>สอบถามสเปกหมวดนี้</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </article>
-
-      <!-- Card 2: Seals -->
-      <article data-category="seals" class="product-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-engblue flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 17a5 5 0 100-10 5 5 0 000 10z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-navy">ซีลอุตสาหกรรม (Seals)</h3>
-                <span class="text-xs font-medium text-slate-500">Oil Seals, O-Rings &amp; Hydraulic/Pneumatic Seals</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">
-            ออยล์ซีล โอริง และชุดซีลไฮดรอลิก/นิวเมติกส์คุณภาพสูง ป้องกันการรั่วซึม ทนแรงดันและอุณหภูมิในไลน์การผลิตได้อย่างมั่นใจ
-          </p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">NOK</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">Hallite</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">SAKAGAMI</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">KHS</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">Parker</span>
-          </div>
-        </div>
-        <button type="button" onclick="selectCategoryAndScroll('ซีลอุตสาหกรรม (Seals)')"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-blue-50 text-engblue border border-slate-200 hover:border-blue-200 text-sm font-semibold transition flex items-center justify-center gap-2">
-          <span>สอบถามสเปกหมวดนี้</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </article>
-
-      <!-- Card 3: Linear Motion & Shafts -->
-      <article data-category="linear" class="product-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-engblue flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-navy">ชุดรางเลื่อนและเพลา (Linear Motion &amp; Shafts)</h3>
-                <span class="text-xs font-medium text-slate-500">Linear Guides, Ball Screws &amp; Precision Shafts</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">
-            ลิเนียร์ไกด์ บอลสกรู และเพลาชุบแข็งสำหรับงานออโตเมชั่น เครื่อง CNC และระบบลำเลียงที่ต้องการความแม่นยำและความลื่นไหลสูง
-          </p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">IKO</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">KURODA JENATEC</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">WON SHAFT</span>
-          </div>
-        </div>
-        <button type="button" onclick="selectCategoryAndScroll('ชุดรางเลื่อนและเพลา (Linear Motion & Shafts)')"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-blue-50 text-engblue border border-slate-200 hover:border-blue-200 text-sm font-semibold transition flex items-center justify-center gap-2">
-          <span>สอบถามสเปกหมวดนี้</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </article>
-
-      <!-- Card 4: Pneumatics & Heaters -->
-      <article data-category="pneumatics" class="product-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-blue-200 transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-engblue flex items-center justify-center shrink-0">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold text-navy">ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)</h3>
-                <span class="text-xs font-medium text-slate-500">Cylinders, Solenoid Valves, FRL &amp; Industrial Heaters</span>
-              </div>
-            </div>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed mb-4">
-            กระบอกลม โซลินอยด์วาล์ว ชุดกรองลม และฮีตเตอร์ทำความร้อนในกระบวนการผลิต ตอบโจทย์งานซ่อมบำรุงและสร้างเครื่องจักรใหม่
-          </p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">AirTAC</span>
-            <span class="px-3 py-1 bg-slate-100 border border-slate-200 text-slate-800 rounded-lg text-xs font-semibold">SAKAGUCHI</span>
-          </div>
-        </div>
-        <button type="button" onclick="selectCategoryAndScroll('ระบบลมและฮีตเตอร์ (Pneumatics & Heaters)')"
-                class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-blue-50 text-engblue border border-slate-200 hover:border-blue-200 text-sm font-semibold transition flex items-center justify-center gap-2">
-          <span>สอบถามสเปกหมวดนี้</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ==================== 4. WHY US / TECHNICAL PROOF ==================== -->
-  <section id="why-us" class="bg-white border-y border-slate-200 py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-10">
-        <span class="text-engblue font-semibold text-xs sm:text-sm uppercase tracking-wider">Why Choose United Automation</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">จุดเด่นของทีม Sales Engineer ที่ลูกค้าโรงงานไว้วางใจ</h2>
+      <div class="tabs" id="filterTabs">
+        <button class="tab-btn active" onclick="filterProducts('all', this)">ทั้งหมด</button>
+        <button class="tab-btn" onclick="filterProducts('bearings', this)">ตลับลูกปืน</button>
+        <button class="tab-btn" onclick="filterProducts('seals', this)">ซีลอุตสาหกรรม</button>
+        <button class="tab-btn" onclick="filterProducts('linear', this)">ชุดรางเลื่อนและเพลา</button>
+        <button class="tab-btn" onclick="filterProducts('pneumatics', this)">ระบบลมและฮีตเตอร์</button>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Proof 1 -->
-        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-4 shadow-sm">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-            </svg>
+      <div class="grid-2" id="productGrid">
+        <div class="card product-item" data-category="bearings">
+          <h3>1. ตลับลูกปืน (Bearings)</h3>
+          <p>รองรับงานความเร็วรอบสูง งานรับโหลดหนัก และงานทนความร้อน/สารเคมีในสายการผลิต</p>
+          <div class="tags">
+            <span class="tag">NSK</span>
+            <span class="tag">IKO</span>
+            <span class="tag">INA / FAG</span>
+            <span class="tag">NTN</span>
+            <span class="tag">Koyo</span>
+            <span class="tag">DAIDO METAL</span>
+            <span class="tag">UBC</span>
           </div>
-          <h3 class="text-lg font-bold text-navy mb-2">เทียบสเปกและหาอะไหล่ทดแทน</h3>
-          <p class="text-xs font-semibold text-engblue mb-2">Cross-Reference Specialist</p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            หากอะไหล่เดิมเลิกผลิต (Obsolete) หรือติด Lead Time นาน เราช่วยทำ Cross-reference เทียบรุ่นจากแบรนด์มาตรฐานที่ขนาดและสเปกตรงกันได้ทันที
-          </p>
         </div>
 
-        <!-- Proof 2 -->
-        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-4 shadow-sm">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
+        <div class="card product-item" data-category="seals">
+          <h3>2. ซีลอุตสาหกรรม (Seals)</h3>
+          <p>ออยล์ซีล โอริง และซีลไฮดรอลิก/นิวเมติกส์ เพื่อป้องกันการรั่วซึมและยืดอายุเครื่องจักร</p>
+          <div class="tags">
+            <span class="tag">NOK</span>
+            <span class="tag">Hallite</span>
+            <span class="tag">SAKAGAMI</span>
+            <span class="tag">KHS</span>
+            <span class="tag">Parker</span>
           </div>
-          <h3 class="text-lg font-bold text-navy mb-2">เข้าดูหน้างานและวัดขนาดจริง</h3>
-          <p class="text-xs font-semibold text-engblue mb-2">On-Site Engineering Support</p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            พร้อมเข้าพบทีมวิศวกรซ่อมบำรุงที่โรงงาน เพื่อวัดขนาดตัวอย่างจริง วิเคราะห์สาเหตุการสึกหรอ และแนะนำรุ่นที่ช่วยยืดอายุการใช้งานและลด Downtime
-          </p>
         </div>
 
-        <!-- Proof 3 -->
-        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
-          <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-4 shadow-sm">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+        <div class="card product-item" data-category="linear">
+          <h3>3. ชุดรางเลื่อนและเพลา (Linear Motion)</h3>
+          <p>ลิเนียร์ไกด์ บอลสกรู และเพลาชุบแข็งสำหรับงานออโตเมชั่นที่ต้องการความแม่นยำสูง</p>
+          <div class="tags">
+            <span class="tag">IKO</span>
+            <span class="tag">KURODA JENATEC</span>
+            <span class="tag">WON SHAFT</span>
           </div>
-          <h3 class="text-lg font-bold text-navy mb-2">เอกสารจัดซื้อครบถ้วน</h3>
-          <p class="text-xs font-semibold text-engblue mb-2">B2B Procurement Ready</p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            ตอบกลับและออกใบเสนอราคารวดเร็ว รองรับขั้นตอนการเปิด PO ของฝ่ายจัดซื้อ ออกใบกำกับภาษีเต็มรูปแบบ พร้อมเงื่อนไขเครดิตเทอมตามนโยบายบริษัท
-          </p>
+        </div>
+
+        <div class="card product-item" data-category="pneumatics">
+          <h3>4. ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)</h3>
+          <p>กระบอกลม โซลินอยด์วาล์ว ชุดกรองลม และฮีตเตอร์ทำความร้อนในกระบวนการผลิต</p>
+          <div class="tags">
+            <span class="tag">AirTAC</span>
+            <span class="tag">SAKAGUCHI</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 5. INDUSTRIES WE SERVE ==================== -->
-  <section id="industries" class="py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-engblue font-semibold text-xs sm:text-sm uppercase tracking-wider">Industries We Serve</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">กลุ่มอุตสาหกรรมที่เรารองรับ</h2>
-    </div>
+  <!-- Why Us -->
+  <section id="why-us" class="section-white">
+    <div class="container">
+      <h2 class="section-title">ทำไมลูกค้าโรงงานถึงเลือกทำงานกับเรา</h2>
+      <p class="section-sub">ดูแลครบตั้งแต่การเทียบสเปกหน้างาน ไปจนถึงเอกสารจัดซื้อสำหรับองค์กร</p>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- Industry 1 -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center hover:border-blue-300 transition shadow-sm">
-        <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-engblue flex items-center justify-center mb-3.5">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-          </svg>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-num">01</div>
+          <h3>เทียบสเปกและหาพาร์ททดแทน</h3>
+          <p>หากอะไหล่เดิมเลิกผลิต (Obsolete) หรือรอของนาน สามารถช่วยทำ Cross-Reference เทียบรุ่นที่ขนาดและสเปกตรงกันเพื่อลดเวลาหยุดเครื่อง</p>
         </div>
-        <h3 class="font-bold text-navy text-base">อาหารและเครื่องดื่ม</h3>
-        <p class="text-xs text-slate-500 mt-1">Food &amp; Beverage</p>
-      </div>
-
-      <!-- Industry 2 -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center hover:border-blue-300 transition shadow-sm">
-        <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-engblue flex items-center justify-center mb-3.5">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+        <div class="feature-card">
+          <div class="feature-num">02</div>
+          <h3>เข้าดูหน้างานและวัดขนาดจริง</h3>
+          <p>พร้อมเข้าพบที่โรงงานเพื่อดูตัวอย่างชิ้นงานจริง วิเคราะห์สาเหตุการสึกหรอ และแนะนำรุ่นที่เหมาะสมกับหน้างานมากที่สุด</p>
         </div>
-        <h3 class="font-bold text-navy text-base">ชิ้นส่วนยานยนต์</h3>
-        <p class="text-xs text-slate-500 mt-1">Automotive</p>
-      </div>
-
-      <!-- Industry 3 -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center hover:border-blue-300 transition shadow-sm">
-        <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 text-engblue flex items-center justify-center mb-3.5">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
+        <div class="feature-card">
+          <div class="feature-num">03</div>
+          <h3>เอกสารจัดซื้อ B2B ครบถ้วน</h3>
+          <p>ออกใบเสนอราคารวดเร็ว รองรับการเปิด PO ออกใบกำกับภาษีเต็มรูปแบบ และเงื่อนไขเครดิตเทอมตามนโยบายบริษัท</p>
         </div>
-        <h3 class="font-bold text-navy text-base">บรรจุภัณฑ์และสิ่งพิมพ์</h3>
-        <p class="text-xs text-slate-500 mt-1">Packaging &amp; Printing</p>
-  <!-- ==================== 6. QUICK RFQ & DIGITAL BUSINESS CARD ==================== -->
-  <section id="rfq" class="bg-navy text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
-      <div class="mb-10">
-        <span class="text-blue-400 font-semibold text-xs sm:text-sm uppercase tracking-wider">Direct Contact &amp; Fast Quotation</span>
-        <h2 class="text-2xl sm:text-3xl font-bold mt-1">ขอใบเสนอราคาด่วน / ติดต่อ Sales Engineer</h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-1.5">กรอกรายละเอียดพาร์ทที่ต้องการเพื่อสร้างข้อความส่งทาง LINE หรือติดต่อคุณสุภัสสราผ่านนามบัตรดิจิทัลด้านขวาได้โดยตรง</p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <!-- Left: Interactive Quick RFQ Generator (7 cols) -->
-        <div id="rfq-box" class="lg:col-span-7 bg-slate-800/70 border border-slate-700 rounded-2xl p-6 sm:p-8 transition">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <h3 class="text-xl font-bold text-white">แบบฟอร์มขอใบเสนอราคาด่วน (Quick RFQ)</h3>
-              <p class="text-xs sm:text-sm text-slate-400 mt-1">ระบบจะจัดรูปแบบข้อความให้อัตโนมัติ พร้อมคัดลอกไปวางในแชท LINE ได้ทันที</p>
-            </div>
-          </div>
-
-          <form id="rfq-form" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="rfq-category" class="block text-sm font-medium text-slate-200 mb-1.5">หมวดสินค้า</label>
-                <select id="rfq-category" class="w-full rounded-xl bg-slate-900 border border-slate-600 text-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="ตลับลูกปืน (Bearings)">ตลับลูกปืน (Bearings)</option>
-                  <option value="ซีลอุตสาหกรรม (Seals)">ซีลอุตสาหกรรม (Seals)</option>
-                  <option value="ชุดรางเลื่อนและเพลา (Linear Motion & Shafts)">ชุดรางเลื่อนและเพลา (Linear Motion &amp; Shafts)</option>
-                  <option value="ระบบลมและฮีตเตอร์ (Pneumatics & Heaters)">ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)</option>
-                  <option value="อื่นๆ / เทียบสเปกอะไหล่ทดแทน">อื่นๆ / เทียบสเปกอะไหล่ทดแทน</option>
-                </select>
-              </div>
-              <div>
-                <label for="rfq-brand" class="block text-sm font-medium text-slate-200 mb-1.5">แบรนด์ (ถ้ามี)</label>
-                <input id="rfq-brand" type="text" placeholder="เช่น NSK, NOK, IKO, AirTAC"
-                       class="w-full rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="sm:col-span-2">
-                <label for="rfq-part" class="block text-sm font-medium text-slate-200 mb-1.5">รหัสสินค้า / Part Number หรือขนาดที่ต้องการ <span class="text-red-400">*</span></label>
-                <input id="rfq-part" type="text" required placeholder="เช่น 6204-2RS, NOK TC 30x50x8 หรือขนาด ID/OD"
-                       class="w-full rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-              <div>
-                <label for="rfq-qty" class="block text-sm font-medium text-slate-200 mb-1.5">จำนวน</label>
-                <input id="rfq-qty" type="text" placeholder="เช่น 10 ชิ้น"
-                       class="w-full rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              </div>
-            </div>
-
-            <div>
-              <label for="rfq-customer" class="block text-sm font-medium text-slate-200 mb-1.5">ชื่อบริษัท / ชื่อผู้ติดต่อ</label>
-              <input id="rfq-customer" type="text" placeholder="เช่น คุณสมชาย - บริษัท เอบีซี แมนูแฟคเจอริ่ง จำกัด"
-                     class="w-full rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-
-            <button type="submit"
-                    class="w-full bg-linegreen hover:bg-linegreenhover text-white font-semibold py-3.5 px-6 rounded-xl transition shadow-lg flex items-center justify-center gap-2 mt-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-              </svg>
-              <span>สร้างข้อความและคัดลอกส่ง LINE</span>
-            </button>
-          </form>
-
-          <!-- Generated Message Preview Box (Hidden until submitted) -->
-          <div id="rfq-result" class="hidden mt-6 bg-slate-900/90 border border-green-500/40 rounded-xl p-4">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold text-green-400 flex items-center gap-1.5">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                คัดลอกข้อความแล้ว!
-              </span>
-              <button type="button" id="copy-again-btn" class="text-xs text-slate-300 hover:text-white underline">คัดลอกอีกครั้ง</button>
-            </div>
-            <pre id="rfq-preview-text" class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap font-sans bg-slate-950/70 p-3 rounded-lg border border-slate-800 mb-3"></pre>
-            <a href="https://line.me/ti/p/~jammysupassara" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 w-full bg-white text-navy hover:bg-slate-100 font-semibold text-sm py-2.5 px-4 rounded-lg transition">
-              <span>เปิด LINE เพื่อวางข้อความส่งทันที</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right: Sales Engineer Digital Business Card (5 cols) -->
-        <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-          <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
-            <!-- Avatar Placeholder (เปลี่ยนเป็นรูปจริงได้โดยใช้แท็ก img) -->
-            <div class="w-16 h-16 rounded-2xl bg-navy text-white flex items-center justify-center font-bold text-xl tracking-wide shrink-0 shadow-sm">
-              SE
-            </div>
-            <div>
-              <h3 class="font-bold text-lg text-navy leading-snug">สุภัสสรา</h3>
-              <p class="text-sm font-semibold text-engblue">Sales Engineer</p>
-              <p class="text-xs text-slate-500 mt-0.5">United Automation Co., Ltd.</p>
-            </div>
-          </div>
-
-          <div class="py-5 space-y-4 text-sm">
-            <div class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <div>
-                <p class="text-xs text-slate-400">โทรศัพท์</p>
-                <a href="tel:0616191541" class="font-semibold text-navy hover:text-engblue transition text-base">061-619-1541</a>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-start gap-3">
-                <svg class="w-5 h-5 text-linegreen shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-                </svg>
-                <div>
-                  <p class="text-xs text-slate-400">LINE ID</p>
-                  <p class="font-semibold text-navy text-base">jammysupassara</p>
-                </div>
-              </div>
-              <button type="button" id="copy-line-id-btn"
-                      class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
-                คัดลอก ID
-              </button>
-            </div>
-
-            <!-- Optional: หากต้องการเพิ่มอีเมลบริษัทในอนาคต สามารถนำคอมเมนต์ด้านล่างออกและใส่อีเมลจริงได้
-            <div class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <div class="min-w-0">
-                <p class="text-xs text-slate-400">อีเมลบริษัท</p>
-                <a href="mailto:name@unitedautomation.co.th" class="font-semibold text-navy hover:text-engblue transition break-all">name@unitedautomation.co.th</a>
-              </div>
-            </div>
-            -->
-
-            <div class="flex items-start gap-3">
-              <svg class="w-5 h-5 text-slate-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-              <div>
-                <p class="text-xs text-slate-400">พื้นที่สำนักงาน</p>
-                <p class="font-medium text-slate-800">ย่านบางนา - ลาซาล กรุงเทพมหานคร</p>
-              </div>
-            </div>
-          </div>
-
-          <a href="https://line.me/ti/p/~jammysupassara" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 bg-linegreen hover:bg-linegreenhover text-white font-semibold py-3.5 px-4 rounded-xl transition shadow-md">
-            <span>แอด LINE ติดต่อโดยตรง</span>
-          </a>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ==================== 7. FOOTER ==================== -->
-  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-900">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
-      <p>© 2026 United Automation | Sales Engineer Portal (สุภัสสรา)</p>
-      <p class="text-slate-500">Part of Kian Ho Group &amp; RUH</p>
+  <!-- Industries -->
+  <section id="industries">
+    <div class="container">
+      <h2 class="section-title">กลุ่มอุตสาหกรรมที่เรารองรับ</h2>
+      <p class="section-sub">พร้อมสนับสนุนอะไหล่ซ่อมบำรุง (MRO) และชิ้นส่วนประกอบเครื่องจักร (OEM)</p>
+      <div class="grid-4">
+        <div class="industry-box">อาหารและเครื่องดื่ม</div>
+        <div class="industry-box">ชิ้นส่วนยานยนต์</div>
+        <div class="industry-box">บรรจุภัณฑ์และสิ่งพิมพ์</div>
+        <div class="industry-box">เครื่องจักรและออโตเมชั่น</div>
+      </div>
     </div>
+  </section>
+
+  <!-- Contact & Quick RFQ -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <!-- Quick RFQ Generator -->
+      <div class="rfq-box">
+        <h2>ส่งข้อมูลขอใบเสนอราคาด่วน (Quick RFQ)</h2>
+        <p class="desc">กรอกรหัสสินค้าหรือสเปกคร่าวๆ แล้วกดคัดลอกข้อความส่งเข้า LINE ได้ทันที</p>
+
+        <div class="form-group">
+          <label for="rfqPart">รหัสสินค้า (Part Number) หรือขนาดที่ต้องการ</label>
+          <input type="text" id="rfqPart" class="form-control" placeholder="เช่น 6205-2RS, NOK Oil Seal 30x50x8" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rfqBrand">แบรนด์ (ถ้ามี)</label>
+            <input type="text" id="rfqBrand" class="form-control" placeholder="เช่น NSK, IKO, AirTAC" />
+          </div>
+          <div class="form-group">
+            <label for="rfqQty">จำนวน</label>
+            <input type="text" id="rfqQty" class="form-control" placeholder="เช่น 10 ชิ้น" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rfqCompany">ชื่อผู้ติดต่อ / บริษัท</label>
+          <input type="text" id="rfqCompany" class="form-control" placeholder="เช่น คุณสมชาย (บจก. ...)" />
+        </div>
+
+        <button type="button" onclick="copyRFQ()" class="btn btn-line btn-full">
+          คัดลอกข้อความขอราคา เพื่อส่งทาง LINE
+        </button>
+        <div id="rfqFeedback" class="copy-feedback">คัดลอกข้อความแล้ว! สามารถนำไปวางส่งใน LINE ได้เลยครับ</div>
+      </div>
+
+      <!-- Digital Business Card -->
+      <div class="biz-card">
+        <div class="biz-header">
+          <div class="avatar">สุ</div>
+          <div>
+            <div class="biz-name">สุภัสสรา (แจม)</div>
+            <div class="biz-role">Sales Engineer</div>
+            <div class="biz-company">บริษัท ยูไนเต็ด ออโตเมชั่น จำกัด (United Automation)</div>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">โทรศัพท์</span>
+          <span class="info-val"><a href="tel:0616191541">061-619-1541</a></span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">LINE ID</span>
+          <span class="info-val">
+            jammysupassara
+            <button type="button" class="btn-copy-id" onclick="copyLineId(this)">คัดลอก</button>
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">สำนักงาน</span>
+          <span class="info-val">บางนา - ลาซาล กรุงเทพฯ</span>
+        </div>
+
+        <div class="card-actions">
+          <a href="https://line.me/ti/p/~jammysupassara" target="_blank" class="btn btn-line">แอด LINE</a>
+          <a href="tel:0616191541" class="btn btn-call">โทรออกทันที</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 United Automation Co., Ltd. • Sales Engineer Portal (Supassara)
   </footer>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white border border-green-500/50 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm">
-    <span class="w-2.5 h-2.5 rounded-full bg-linegreen"></span>
-    <span id="toast-msg">คัดลอกข้อความขอใบเสนอราคาเรียบร้อยแล้ว</span>
-  </div>
-
-  <!-- ==================== JAVASCRIPT INTERACTIONS ==================== -->
   <script>
-    // 1. Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    mobileNavLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
-
-    // 2. Product Category Filter Tabs
-    const filterTabs = document.querySelectorAll('.filter-tab');
-    const productCards = document.querySelectorAll('.product-card');
-
-    filterTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const selected = tab.getAttribute('data-filter');
-
-        // Update active tab styling
-        filterTabs.forEach(t => {
-          t.classList.remove('bg-navy', 'text-white', 'shadow-sm');
-          t.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-        });
-        tab.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
-        tab.classList.add('bg-navy', 'text-white', 'shadow-sm');
-
-        // Show/Hide cards
-        productCards.forEach(card => {
-          const cardCat = card.getAttribute('data-category');
-          if (selected === 'all' || cardCat === selected) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // 3. Scroll to RFQ and Pre-select Category
-    function selectCategoryAndScroll(categoryName) {
-      const selectEl = document.getElementById('rfq-category');
-      const rfqSection = document.getElementById('rfq');
-      const rfqBox = document.getElementById('rfq-box');
-      const partInput = document.getElementById('rfq-part');
-
-      if (selectEl) {
-        selectEl.value = categoryName;
-      }
-      if (rfqSection) {
-        rfqSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      if (rfqBox) {
-        rfqBox.classList.add('ring-2', 'ring-blue-400');
-        setTimeout(() => rfqBox.classList.remove('ring-2', 'ring-blue-400'), 1500);
-      }
-      if (partInput) {
-        setTimeout(() => partInput.focus(), 600);
-      }
-    }
-
-    // 4. Copy to Clipboard Helper (iframe-safe using execCommand)
-    function copyTextToClipboard(text) {
-      try {
-        const tempTextarea = document.createElement('textarea');
-        tempTextarea.value = text;
-        tempTextarea.style.position = 'fixed';
-        tempTextarea.style.left = '-9999px';
-        document.body.appendChild(tempTextarea);
-        tempTextarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(tempTextarea);
-        return true;
-      } catch (err) {
-        return false;
-      }
-    }
-
-    // Show Toast Feedback
-    let toastTimeout;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      const toastMsg = document.getElementById('toast-msg');
-      toastMsg.textContent = message;
-      toast.classList.remove('translate-y-20', 'opacity-0');
-      toast.classList.add('translate-y-0', 'opacity-100');
-
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('translate-y-20', 'opacity-0');
-      }, 3000);
-    }
-
-    // 5. Quick RFQ Message Generator
-    const rfqForm = document.getElementById('rfq-form');
-    const rfqResult = document.getElementById('rfq-result');
-    const rfqPreviewText = document.getElementById('rfq-preview-text');
-    const copyAgainBtn = document.getElementById('copy-again-btn');
-    const copyLineIdBtn = document.getElementById('copy-line-id-btn');
-    let lastGeneratedMessage = '';
-
-    rfqForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const category = document.getElementById('rfq-category').value;
-      const brand = document.getElementById('rfq-brand').value.trim() || 'ไม่ระบุ';
-      const part = document.getElementById('rfq-part').value.trim();
-      const qty = document.getElementById('rfq-qty').value.trim() || 'ยังไม่ระบุ';
-      const customer = document.getElementById('rfq-customer').value.trim() || 'ลูกค้าจากเว็บไซต์';
-
-      lastGeneratedMessage = [
-        'สวัสดีครับ/ค่ะ ขอสอบถามราคาและเช็กสต็อกสินค้า',
-        `• หมวดสินค้า: ${category}`,
-        `• แบรนด์: ${brand}`,
-        `• รหัสสินค้า / สเปก: ${part}`,
-        `• จำนวน: ${qty}`,
-        `• บริษัท / ผู้ติดต่อ: ${customer}`
-      ].join('\n');
-
-      rfqPreviewText.textContent = lastGeneratedMessage;
-      rfqResult.classList.remove('hidden');
-
-      if (copyTextToClipboard(lastGeneratedMessage)) {
-        showToast('คัดลอกข้อความแล้ว! กดเปิด LINE เพื่อวางส่งได้ทันที');
-      }
-    });
-
-    copyAgainBtn.addEventListener('click', () => {
-      if (lastGeneratedMessage && copyTextToClipboard(lastGeneratedMessage)) {
-        showToast('คัดลอกข้อความอีกครั้งเรียบร้อยแล้ว');
-      }
-    });
-
-    // 6. One-click Copy LINE ID Button
-    if (copyLineIdBtn) {
-      copyLineIdBtn.addEventListener('click', () => {
-        if (copyTextToClipboard('jammysupassara')) {
-          showToast('คัดลอก LINE ID: jammysupassara เรียบร้อยแล้ว');
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.product-item').forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
         }
+      });
+    }
+
+    function copyLineId(btn) {
+      navigator.clipboard.writeText('jammysupassara').then(() => {
+        btn.textContent = 'คัดลอกแล้ว!';
+        setTimeout(() => { btn.textContent = 'คัดลอก'; }, 2000);
+      });
+    }
+
+    function copyRFQ() {
+      const part = document.getElementById('rfqPart').value.trim() || '-';
+      const brand = document.getElementById('rfqBrand').value.trim() || 'ไม่ระบุ / เทียบสเปกได้';
+      const qty = document.getElementById('rfqQty').value.trim() || '-';
+      const company = document.getElementById('rfqCompany').value.trim() || '-';
+
+      const msg =
+        `สอบถามราคา / เช็กสต็อก (United Automation)\n` +
+        `• รหัสสินค้า/สเปก: ${part}\n` +
+        `• แบรนด์: ${brand}\n` +
+        `• จำนวน: ${qty}\n` +
+        `• ผู้ติดต่อ/บริษัท: ${company}`;
+
+      navigator.clipboard.writeText(msg).then(() => {
+        const fb = document.getElementById('rfqFeedback');
+        fb.style.display = 'block';
+        setTimeout(() => { fb.style.display = 'none'; }, 4000);
       });
     }
   </script>
