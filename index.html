@@ -1,618 +1,1278 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>United Automation | สุภัสสรา (Sales Engineer)</title>
+  <title>United Automation | ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล — UAT Parts by Jammy</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: IBM Plex Sans Thai + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', '"Inter"', 'sans-serif'],
+            display: ['"Inter"', '"IBM Plex Sans Thai"', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F172A',
+            indblue: '#1D4ED8',
+            linegreen: '#06C755',
+            linegreenhover: '#05b34c',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --dark: #0f172a;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --line: #06C755;
-      --line-hover: #05b34c;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'IBM Plex Sans Thai', 'Inter', sans-serif;
     }
-
-    a { text-decoration: none; color: inherit; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; width: 100%; }
-
-    /* Navbar */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--dark);
-      letter-spacing: -0.01em;
-    }
-    .brand span {
-      color: var(--primary);
-      font-weight: 500;
-      font-size: 0.85rem;
-      margin-left: 6px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-    .nav-links a.link { color: var(--muted); transition: color 0.2s; }
-    .nav-links a.link:hover { color: var(--primary); }
-    .btn-nav {
-      background: var(--primary);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .btn-nav:hover { background: var(--primary-hover); }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #fff;
-      padding: 64px 0 72px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93c5fd;
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.85rem);
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 18px;
-    }
-    .hero h1 span { color: #60a5fa; }
-    .hero p {
-      color: #cbd5e1;
-      font-size: 1.02rem;
-      max-width: 680px;
-      margin-bottom: 30px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.96rem;
-      cursor: pointer;
-      border: none;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-    .btn-line { background: var(--line); color: #fff; box-shadow: 0 6px 18px rgba(6, 199, 85, 0.25); }
-    .btn-line:hover { background: var(--line-hover); transform: translateY(-1px); }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.16); }
-
-    /* Sections */
-    section { padding: 64px 0; }
-    .section-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .section-title { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 700; color: var(--dark); margin-bottom: 8px; }
-    .section-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 28px; }
-
-    /* Filter Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .tab-btn {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
-    .card h3 { font-size: 1.08rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      background: #f1f5f9;
-      color: #334155;
-      padding: 5px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    /* Why Us */
-    .feature-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-    }
-    .feature-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-    }
-    .feature-card h3 { font-size: 1.02rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
-    .feature-card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* Industries */
-    .industry-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 14px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--dark);
-    }
-
-    /* Contact & Quick RFQ */
-    .contact-section {
-      background: var(--dark);
-      color: #fff;
-      padding: 68px 0;
-    }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 32px;
-      align-items: start;
-    }
-    .rfq-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 18px;
-      padding: 28px;
-    }
-    .rfq-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
-    .rfq-box .desc { color: #cbd5e1; font-size: 0.9rem; margin-bottom: 20px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; }
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.7);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .form-control:focus { outline: none; border-color: #60a5fa; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .btn-full { width: 100%; margin-top: 6px; white-space: normal; text-align: center; }
-    .copy-feedback {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #4ade80;
-      display: none;
-    }
-
-    /* Digital Business Card */
-    .biz-card {
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-    .biz-header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 20px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-    .avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-    .biz-name { font-size: 1.18rem; font-weight: 700; color: var(--dark); }
-    .biz-role { font-size: 0.88rem; color: var(--primary); font-weight: 600; }
-    .biz-company { font-size: 0.82rem; color: var(--muted); }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 0;
-      border-bottom: 1px solid #f1f5f9;
-      font-size: 0.92rem;
-      gap: 10px;
-    }
-    .info-label { color: var(--muted); flex-shrink: 0; }
-    .info-val { font-weight: 600; color: var(--dark); text-align: right; display: flex; align-items: center; gap: 8px; }
-    .info-val a:hover { color: var(--primary); }
-
-    .btn-copy-id {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      color: var(--dark);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-family: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-copy-id:hover { background: #e2e8f0; }
-
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
-    .btn-call { background: var(--primary); color: #fff; }
-    .btn-call:hover { background: var(--primary-hover); }
-
-    footer {
-      background: #020617;
-      color: #64748b;
-      text-align: center;
-      font-size: 0.82rem;
-      padding: 24px 20px;
-    }
-
-    /* Responsive Mobile */
-    @media (max-width: 768px) {
-      .brand span, .nav-links a.link { display: none; }
-      .grid-2, .grid-3, .contact-grid, .form-row, .card-actions { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .hero { padding: 48px 0 56px; }
-      section { padding: 48px 0; }
-      .hero-actions .btn { width: 100%; }
+    .minimal-grid {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
     }
   </style>
 </head>
-<body>
+<body class="bg-white text-slate-800 antialiased selection:bg-blue-50 selection:text-indblue">
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="container nav-inner">
-      <div class="brand">
-        UNITED AUTOMATION <span>| Industrial Parts</span>
-      </div>
-      <div class="nav-links">
-        <a href="#products" class="link">สินค้าและแบรนด์</a>
-        <a href="#why-us" class="link">บริการของเรา</a>
-        <a href="#industries" class="link">อุตสาหกรรม</a>
-        <a href="#contact" class="btn-nav">ติดต่อ / ขอราคา</a>
+  <!-- ==================== 1. TOP CONTACT STRIP ==================== -->
+  <div class="bg-slate-50 border-b border-slate-200/80 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3">
+      <p class="truncate font-medium text-slate-600">
+        บริษัท ยูไนเต็ด ออโตเมชั่น จำกัด (United Automation Co., Ltd.) <span class="hidden md:inline text-slate-400">| Part of Kian Ho Group &amp; RUH</span>
+      </p>
+      <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+        <a href="tel:0616191541" class="inline-flex items-center gap-1.5 font-semibold text-navy hover:text-indblue transition">
+          <svg class="w-3.5 h-3.5 text-indblue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>061-619-1541</span>
+        </a>
+        <span class="text-slate-300">|</span>
+        <a href="https://line.me/ti/p/~@341qgcyu" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 font-semibold hover:bg-green-100 transition">
+          <span class="w-1.5 h-1.5 rounded-full bg-linegreen"></span>
+          <span class="hidden sm:inline">UAT Parts by Jammy</span>
+          <span>(@341qgcyu)</span>
+        </a>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <!-- Hero Section -->
-  <header class="hero">
-    <div class="container">
-      <div class="badge">Part of Kian Ho Group &amp; RUH &bull; B2B Industrial Partner</div>
-      <h1>
-        ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล<br />
-        <span>พร้อมทีม Sales Engineer ดูแลหน้างาน</span>
-      </h1>
-      <p>
-        จัดจำหน่ายตลับลูกปืน ซีลอุตสาหกรรม ชุดรางเลื่อน และระบบนิวเมติกส์ของแท้จากแบรนด์ชั้นนำระดับโลก
-        พร้อมบริการเทียบสเปก (Cross-Reference) และหาพาร์ททดแทนเพื่อช่วยลด Downtime เครื่องจักรในโรงงานของคุณ
-      </p>
-      <div class="hero-actions">
-        <a href="https://line.me/R/ti/p/@341qgcyu" target="_blank" class="btn btn-line">
-          ทัก LINE สอบถามสเปก / ขอราคา (@341qgcyu)
+  <!-- ==================== 2. STICKY MINIMALIST NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Geometric Logo Mark + Wordmark -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-navy text-white flex items-center justify-center border border-slate-800 group-hover:bg-indblue group-hover:border-indblue transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8" stroke-width="1.8"></circle>
+              <circle cx="12" cy="12" r="3.2" stroke-width="1.8"></circle>
+              <path stroke-linecap="round" stroke-width="1.8" d="M12 2v2M12 20v2M2 12h2M20 12h2"></path>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-bold text-navy text-base sm:text-lg tracking-tight block font-display">UNITED AUTOMATION</span>
+            <span class="text-[11px] font-medium text-slate-500 block mt-0.5">Industrial Parts &amp; Automation</span>
+          </div>
         </a>
-        <a href="tel:0616191541" class="btn btn-outline">
-          โทร: 061-619-1541
-        </a>
+
+        <!-- Smooth Anchor Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="เมนูหลัก">
+          <a href="#categories" class="hover:text-navy transition">หมวดสินค้า</a>
+          <a href="#catalog" class="hover:text-navy transition">สินค้าแนะนำ</a>
+          <a href="#brands" class="hover:text-navy transition">แบรนด์ชั้นนำ</a>
+          <a href="#about" class="hover:text-navy transition">จุดเด่นบริการ</a>
+          <a href="#contact" class="hover:text-navy transition">ขอใบเสนอราคา</a>
+        </nav>
+
+        <!-- Green LINE CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <a href="https://line.me/ti/p/~@341qgcyu" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-linegreen hover:bg-linegreenhover text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition shadow-xs">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+            </svg>
+            <span>แอด LINE @341qgcyu</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนู"
+                  class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1">
+      <a href="#categories" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">หมวดสินค้า</a>
+      <a href="#catalog" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">สินค้าแนะนำ</a>
+      <a href="#brands" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">แบรนด์ชั้นนำ</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">จุดเด่นบริการ</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-indblue bg-blue-50/70">ขอใบเสนอราคา</a>
     </div>
   </header>
 
-  <!-- Products & Brands -->
-  <section id="products">
-    <div class="container">
-      <h2 class="section-title">กลุ่มสินค้าและแบรนด์ที่ดูแล</h2>
-      <p class="section-sub">สินค้าของแท้มีมาตรฐานรองรับ พร้อมให้คำปรึกษาการเลือกใช้งานตามสภาวะเครื่องจักร</p>
+  <!-- ==================== 3. MINIMALIST SPLIT HERO WITH ROYALTY-FREE UNSPLASH PHOTO ==================== -->
+  <section id="top" class="bg-slate-50/80 minimal-grid border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-      <div class="tabs" id="filterTabs">
-        <button class="tab-btn active" onclick="filterProducts('all', this)">ทั้งหมด</button>
-        <button class="tab-btn" onclick="filterProducts('bearings', this)">ตลับลูกปืน</button>
-        <button class="tab-btn" onclick="filterProducts('seals', this)">ซีลอุตสาหกรรม</button>
-        <button class="tab-btn" onclick="filterProducts('linear', this)">ชุดรางเลื่อนและเพลา</button>
-        <button class="tab-btn" onclick="filterProducts('pneumatics', this)">ระบบลมและฮีตเตอร์</button>
+        <!-- Left Column (7 Cols) -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 mb-6">
+            <span class="w-2 h-2 rounded-full bg-indblue"></span>
+            <span>B2B Industrial Parts &amp; Automation</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-navy leading-[1.22] tracking-tight mb-5">
+            ชิ้นส่วนอุตสาหกรรมมาตรฐานสากล
+            <span class="text-indblue block mt-1.5">ครบครันแบรนด์ชั้นนำ พร้อมเช็กสต็อกไว</span>
+          </h1>
+
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+            จัดจำหน่ายตลับลูกปืน ซีลอุตสาหกรรม ชุดรางเลื่อน และระบบนิวเมติกส์ของแท้ 100% 
+            พร้อมบริการเทียบสเปกพาร์ททดแทน (Cross-reference) ที่แม่นยำ และออกใบเสนอราคารวดเร็วสำหรับโรงงานอุตสาหกรรม
+          </p>
+
+          <!-- Two Primary Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3.5">
+            <a href="https://line.me/R/oaMessage/@341qgcyu/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 bg-linegreen hover:bg-linegreenhover text-white font-semibold px-6 py-3.5 rounded-xl transition shadow-xs">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+              </svg>
+              <span>ทัก LINE สอบถามสเปก / ขอราคา</span>
+            </a>
+
+            <a href="tel:0616191541"
+               class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 border border-slate-300 text-navy font-semibold px-6 py-3.5 rounded-xl transition">
+              <svg class="w-5 h-5 text-indblue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>โทร 061-619-1541</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column (5 Cols): Royalty-Free Unsplash Automation Robotics Photo -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="relative aspect-[16/11] rounded-xl overflow-hidden bg-slate-100">
+              <img
+                src="https://images.unsplash.com/photo-1647427060118-4911c9821b82?fm=jpg&q=80&w=1400&auto=format&fit=crop"
+                alt="ระบบเครื่องจักรอัตโนมัติในโรงงานอุตสาหกรรม United Automation"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 'Industrial Automation')"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"></div>
+
+              <!-- Floating Glass Badge -->
+              <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-md border border-white rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-indblue shrink-0"></span>
+                <span class="text-xs font-semibold text-navy leading-snug">
+                  Authorized Industrial Supply | สินค้าของแท้ 100% พร้อมเอกสารครบถ้วน
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="grid-2" id="productGrid">
-        <div class="card product-item" data-category="bearings">
-          <h3>1. ตลับลูกปืน (Bearings)</h3>
-          <p>รองรับงานความเร็วรอบสูง งานรับโหลดหนัก และงานทนความร้อน/สารเคมีในสายการผลิต</p>
-          <div class="tags">
-            <span class="tag">NSK</span>
-            <span class="tag">IKO</span>
-            <span class="tag">INA / FAG</span>
-            <span class="tag">NTN</span>
-            <span class="tag">Koyo</span>
-            <span class="tag">DAIDO METAL</span>
-            <span class="tag">UBC</span>
+      <!-- Trust Metrics Strip -->
+      <div class="mt-12 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3.5 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-indblue flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
           </div>
+          <span class="text-xs sm:text-sm font-semibold text-navy">17 แบรนด์ชั้นนำสากล</span>
         </div>
 
-        <div class="card product-item" data-category="seals">
-          <h3>2. ซีลอุตสาหกรรม (Seals)</h3>
-          <p>ออยล์ซีล โอริง และซีลไฮดรอลิก/นิวเมติกส์ เพื่อป้องกันการรั่วซึมและยืดอายุเครื่องจักร</p>
-          <div class="tags">
-            <span class="tag">NOK</span>
-            <span class="tag">Hallite</span>
-            <span class="tag">SAKAGAMI</span>
-            <span class="tag">KHS</span>
-            <span class="tag">Parker</span>
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3.5 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-indblue flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
           </div>
+          <span class="text-xs sm:text-sm font-semibold text-navy">ของแท้ 100% มาตรฐานโรงงาน</span>
         </div>
 
-        <div class="card product-item" data-category="linear">
-          <h3>3. ชุดรางเลื่อนและเพลา (Linear Motion)</h3>
-          <p>ลิเนียร์ไกด์ บอลสกรู และเพลาชุบแข็งสำหรับงานออโตเมชั่นที่ต้องการความแม่นยำสูง</p>
-          <div class="tags">
-            <span class="tag">IKO</span>
-            <span class="tag">KURODA JENATEC</span>
-            <span class="tag">WON SHAFT</span>
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3.5 flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-50 text-indblue flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold text-navy">ออกใบเสนอราคารวดเร็ว</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 4 CORE PRODUCT CATEGORY CARDS WITH REAL PHOTOS & SVG BRAND LOGOS ==================== -->
+  <section id="categories" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="max-w-2xl mb-10">
+      <span class="text-indblue font-semibold text-xs uppercase tracking-widest">Core Categories</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">หมวดหมู่สินค้าอุตสาหกรรม</h2>
+      <p class="text-slate-500 text-sm sm:text-base mt-1.5">
+        ครอบคลุมชิ้นส่วนหลักในสายการผลิตและระบบอัตโนมัติ คลิกเลือกหมวดหมู่เพื่อกรองรายการสินค้าแนะนำด้านล่าง
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Category 1: Bearings -->
+      <button type="button" onclick="selectCategoryAndScroll('bearings')"
+              class="group text-left bg-white border border-slate-200 hover:border-indblue rounded-2xl overflow-hidden flex flex-col justify-between transition">
+        <div>
+          <div class="aspect-[16/10] bg-white border-b border-slate-100 overflow-hidden p-4 flex items-center justify-center">
+            <img
+              src="https://media.rs-online.com/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.625,f_auto,h_214,q_auto,w_380/c_pad,h_214,w_380/R4089704-01?pgw=1"
+              alt="ตลับลูกปืนอุตสาหกรรม Bearings"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+              onerror="handleImageFallback(this, 'Bearings')"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-navy text-base group-hover:text-indblue transition">ตลับลูกปืน (Bearings)</h3>
+              <span class="text-slate-400 group-hover:text-indblue group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+              ตลับลูกปืนเม็ดกลม เม็ดทรงกระบอก ตลับลูกปืนตุ๊กตา และบูชโลหะรองรับงานรอบจัดและโหลดหนัก
+            </p>
+            <!-- Miniature SVG Brand Logos -->
+            <div id="cat-logos-bearings" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
+      </button>
 
-        <div class="card product-item" data-category="pneumatics">
-          <h3>4. ระบบลมและฮีตเตอร์ (Pneumatics &amp; Heaters)</h3>
-          <p>กระบอกลม โซลินอยด์วาล์ว ชุดกรองลม และฮีตเตอร์ทำความร้อนในกระบวนการผลิต</p>
-          <div class="tags">
-            <span class="tag">AirTAC</span>
-            <span class="tag">SAKAGUCHI</span>
+      <!-- Category 2: Industrial Seals -->
+      <button type="button" onclick="selectCategoryAndScroll('seals')"
+              class="group text-left bg-white border border-slate-200 hover:border-indblue rounded-2xl overflow-hidden flex flex-col justify-between transition">
+        <div>
+          <div class="aspect-[16/10] bg-white border-b border-slate-100 overflow-hidden p-4 flex items-center justify-center">
+            <img
+              src="https://www.allworldmachinery.com/ecomm_images/items/medium/tc-105x120x8.png"
+              alt="ซีลอุตสาหกรรม Industrial Seals"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+              onerror="handleImageFallback(this, 'Industrial Seals')"
+            />
           </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-navy text-base group-hover:text-indblue transition">ซีลอุตสาหกรรม (Seals)</h3>
+              <span class="text-slate-400 group-hover:text-indblue group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+              ออยล์ซีล โอริง ซีลไฮดรอลิกและนิวเมติกส์ ทนความร้อน สารเคมี และแรงดันสูง
+            </p>
+            <!-- Miniature SVG Brand Logos -->
+            <div id="cat-logos-seals" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Category 3: Linear Motion -->
+      <button type="button" onclick="selectCategoryAndScroll('linear')"
+              class="group text-left bg-white border border-slate-200 hover:border-indblue rounded-2xl overflow-hidden flex flex-col justify-between transition">
+        <div>
+          <div class="aspect-[16/10] bg-white border-b border-slate-100 overflow-hidden p-4 flex items-center justify-center">
+            <img
+              src="https://www.tuli-shop.com/media/catalog/product/cache/1/image/654x654/9df78eab33525d08d6e5fb8d27136e95/i/k/iko_lwl_block.webp"
+              alt="ชุดรางเลื่อนและเพลา Linear Motion"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+              onerror="handleImageFallback(this, 'Linear Motion')"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-navy text-base group-hover:text-indblue transition">ชุดรางเลื่อนและเพลา (Linear)</h3>
+              <span class="text-slate-400 group-hover:text-indblue group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+              ลิเนียร์ไกด์ บอลสกรู และเพลาชุบแข็งความแม่นยำสูงสำหรับระบบเคลื่อนที่แนวตรง
+            </p>
+            <!-- Miniature SVG Brand Logos -->
+            <div id="cat-logos-linear" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </button>
+
+      <!-- Category 4: Pneumatics & Heaters -->
+      <button type="button" onclick="selectCategoryAndScroll('pneumatics')"
+              class="group text-left bg-white border border-slate-200 hover:border-indblue rounded-2xl overflow-hidden flex flex-col justify-between transition">
+        <div>
+          <div class="aspect-[16/10] bg-white border-b border-slate-100 overflow-hidden p-4 flex items-center justify-center">
+            <img
+              src="https://global.airtac.com/upload/SC-Series-Cylinder-202204221152579002.JPG"
+              alt="ระบบลมและฮีตเตอร์ Pneumatics & Heaters"
+              class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+              onerror="handleImageFallback(this, 'Pneumatics & Heaters')"
+            />
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-bold text-navy text-base group-hover:text-indblue transition">ระบบลมและฮีตเตอร์ (Pneumatics)</h3>
+              <span class="text-slate-400 group-hover:text-indblue group-hover:translate-x-0.5 transition">→</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+              กระบอกลม โซลินอยด์วาล์ว ชุดกรองลม FRL และฮีตเตอร์ทำความร้อนในกระบวนการผลิต
+            </p>
+            <!-- Miniature SVG Brand Logos -->
+            <div id="cat-logos-pneumatics" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE FEATURED PRODUCTS GRID (10 REAL MANUFACTURER PHOTOS) ==================== -->
+  <section id="catalog" class="bg-slate-50/70 border-y border-slate-200 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header & Live Search -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-indblue font-semibold text-xs uppercase tracking-widest">Featured Products</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">รายการสินค้าแนะนำ</h2>
+          <p class="text-slate-500 text-sm sm:text-base mt-1.5">ค้นหาตามรหัสรุ่น ชื่อสินค้า แบรนด์ หรือกดปุ่มขอราคาเพื่อส่งเข้า LINE OA ทันที</p>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="product-search" type="text" placeholder="ค้นหารุ่นสินค้า, แบรนด์ หรือประเภทงาน..."
+                 class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-navy placeholder-slate-400 focus:outline-none focus:border-indblue focus:ring-2 focus:ring-blue-500/15 transition" />
+          <button id="clear-search-btn" type="button" aria-label="ล้างคำค้นหา" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy text-xs font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs & Status Count -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 mb-8 border-b border-slate-200">
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="ตัวกรองหมวดสินค้า">
+          <button type="button" data-filter="all" class="filter-tab active bg-navy text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition">
+            ทั้งหมด (10)
+          </button>
+          <button type="button" data-filter="bearings" class="filter-tab bg-white text-slate-600 hover:text-navy border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            ตลับลูกปืน
+          </button>
+          <button type="button" data-filter="seals" class="filter-tab bg-white text-slate-600 hover:text-navy border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            ซีลอุตสาหกรรม
+          </button>
+          <button type="button" data-filter="linear" class="filter-tab bg-white text-slate-600 hover:text-navy border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            ชุดรางเลื่อน
+          </button>
+          <button type="button" data-filter="pneumatics" class="filter-tab bg-white text-slate-600 hover:text-navy border border-slate-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition">
+            ระบบลมและฮีตเตอร์
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <span id="visible-count" class="text-xs font-medium text-slate-500">แสดง 10 รายการ</span>
+          <button type="button" id="reset-all-btn" class="hidden text-xs font-semibold text-indblue hover:underline">
+            แสดงทั้งหมด
+          </button>
+        </div>
+      </div>
+
+      <!-- 10 Featured Product Cards Grid (Rendered cleanly via JS with authentic SVG Brand Logos) -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-12 bg-white border border-slate-200 rounded-2xl mt-4">
+        <p id="empty-state-title" class="text-sm font-semibold text-navy mb-1">ไม่พบรายการสินค้าที่ตรงกับคำค้นหา</p>
+        <p class="text-xs text-slate-500 mb-4">แบรนด์นี้มีสินค้าพร้อมเช็กสต็อก ส่งรหัส Part Number หรือรูปเนมเพลทให้เราเช็กให้ได้ทันที</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" onclick="resetAllFilters()" class="px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-indblue transition">
+            แสดงทั้งหมด
+          </button>
+          <a href="#contact" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-navy text-xs font-semibold hover:bg-slate-50 transition">
+            กรอกฟอร์มสอบถามสเปก
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Why Us -->
-  <section id="why-us" class="section-white">
-    <div class="container">
-      <h2 class="section-title">ทำไมลูกค้าโรงงานถึงเลือกทำงานกับเรา</h2>
-      <p class="section-sub">ดูแลครบตั้งแต่การเทียบสเปกหน้างาน ไปจนถึงเอกสารจัดซื้อสำหรับองค์กร</p>
-
-      <div class="grid-3">
-        <div class="feature-card">
-          <div class="feature-num">01</div>
-          <h3>เทียบสเปกและหาพาร์ททดแทน</h3>
-          <p>หากอะไหล่เดิมเลิกผลิต (Obsolete) หรือรอของนาน สามารถช่วยทำ Cross-Reference เทียบรุ่นที่ขนาดและสเปกตรงกันเพื่อลดเวลาหยุดเครื่อง</p>
+  <!-- ==================== 6. AUTHORIZED BRANDS SVG LOGO MATRIX & WHY CHOOSE US ==================== -->
+  <section id="brands" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Brands Matrix -->
+    <div class="mb-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-indblue font-semibold text-xs uppercase tracking-widest">Authorized &amp; Serviced Brands</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">แบรนด์ชั้นนำที่เราจัดจำหน่าย</h2>
+          <p class="text-slate-500 text-sm sm:text-base mt-1.5">คลิกที่โลโก้แบรนด์เพื่อกรองดูสินค้าของแบรนด์นั้นในแคตตาล็อกด้านบน</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-num">02</div>
-          <h3>เข้าดูหน้างานและวัดขนาดจริง</h3>
-          <p>พร้อมเข้าพบที่โรงงานเพื่อดูตัวอย่างชิ้นงานจริง วิเคราะห์สาเหตุการสึกหรอ และแนะนำรุ่นที่เหมาะสมกับหน้างานมากที่สุด</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-num">03</div>
-          <h3>เอกสารจัดซื้อ B2B ครบถ้วน</h3>
-          <p>ออกใบเสนอราคารวดเร็ว รองรับการเปิด PO ออกใบกำกับภาษีเต็มรูปแบบ และเงื่อนไขเครดิตเทอมตามนโยบายบริษัท</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section id="industries">
-    <div class="container">
-      <h2 class="section-title">กลุ่มอุตสาหกรรมที่เรารองรับ</h2>
-      <p class="section-sub">พร้อมสนับสนุนอะไหล่ซ่อมบำรุง (MRO) และชิ้นส่วนประกอบเครื่องจักร (OEM)</p>
-      <div class="grid-4">
-        <div class="industry-box">อาหารและเครื่องดื่ม</div>
-        <div class="industry-box">ชิ้นส่วนยานยนต์</div>
-        <div class="industry-box">บรรจุภัณฑ์และสิ่งพิมพ์</div>
-        <div class="industry-box">เครื่องจักรและออโตเมชั่น</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Quick RFQ -->
-  <section id="contact" class="contact-section">
-    <div class="container contact-grid">
-      <!-- Quick RFQ Generator -->
-      <div class="rfq-box">
-        <h2>ส่งข้อมูลขอใบเสนอราคาด่วน (Quick RFQ)</h2>
-        <p class="desc">กรอกรหัสสินค้าหรือสเปกคร่าวๆ แล้วกดคัดลอกข้อความส่งเข้า LINE ได้ทันที</p>
-
-        <div class="form-group">
-          <label for="rfqPart">รหัสสินค้า (Part Number) หรือขนาดที่ต้องการ</label>
-          <input type="text" id="rfqPart" class="form-control" placeholder="เช่น 6205-2RS, NOK Oil Seal 30x50x8" />
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="rfqBrand">แบรนด์ (ถ้ามี)</label>
-            <input type="text" id="rfqBrand" class="form-control" placeholder="เช่น NSK, IKO, AirTAC" />
-          </div>
-          <div class="form-group">
-            <label for="rfqQty">จำนวน</label>
-            <input type="text" id="rfqQty" class="form-control" placeholder="เช่น 10 ชิ้น" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="rfqCompany">ชื่อผู้ติดต่อ / บริษัท</label>
-          <input type="text" id="rfqCompany" class="form-control" placeholder="เช่น คุณสมชาย (บจก. ...)" />
-        </div>
-
-        <button type="button" onclick="copyRFQ()" class="btn btn-line btn-full">
-          คัดลอกข้อความขอราคา เพื่อส่งทาง LINE
+        <button type="button" onclick="resetAllFilters()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-navy transition">
+          แสดงทั้งหมด (17 แบรนด์)
         </button>
-        <div id="rfqFeedback" class="copy-feedback">คัดลอกข้อความแล้ว! สามารถนำไปวางส่งใน LINE @341qgcyu ได้เลยครับ</div>
       </div>
 
-      <!-- Digital Business Card -->
-      <div class="biz-card">
-        <div class="biz-header">
-          <div class="avatar">สุ</div>
-          <div>
-            <div class="biz-name">สุภัสสรา (แจม)</div>
-            <div class="biz-role">Sales Engineer</div>
-            <div class="biz-company">บริษัท ยูไนเต็ด ออโตเมชั่น จำกัด (United Automation)</div>
+      <!-- 17 Genuine SVG Brand Logo Tiles -->
+      <div id="brand-logo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3.5"></div>
+    </div>
+
+    <!-- Why Choose Us + Industries Served -->
+    <div id="about" class="pt-16 border-t border-slate-200">
+      <div class="max-w-2xl mb-10">
+        <span class="text-indblue font-semibold text-xs uppercase tracking-widest">Why Choose Us</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">ทำไมฝ่ายจัดซื้อและโรงงานถึงเลือกสั่งซื้อกับเรา</h2>
+      </div>
+
+      <!-- 3 Clean Value Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Card 1 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-indblue flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
           </div>
+          <h3 class="text-lg font-bold text-navy mb-2">สินค้าของแท้ 100% มาตรฐานโรงงาน</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            จัดจำหน่ายสินค้าลิขสิทธิ์แท้จากผู้ผลิตชั้นนำระดับสากล มั่นใจในคุณภาพและอายุการใช้งาน ลดความเสี่ยงจากอะไหล่ไม่ได้มาตรฐาน
+          </p>
         </div>
 
-        <div class="info-row">
-          <span class="info-label">โทรศัพท์</span>
-          <span class="info-val"><a href="tel:0616191541">061-619-1541</a></span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">LINE OA</span>
-          <span class="info-val">
-            @341qgcyu
-            <button type="button" class="btn-copy-id" onclick="copyLineId(this)">คัดลอก</button>
-          </span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">สำนักงาน</span>
-          <span class="info-val">บางนา - ลาซาล กรุงเทพฯ</span>
+        <!-- Card 2 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-indblue flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">เช็กสต็อกไวและเทียบสเปกทดแทน (Cross-reference) แม่นยำ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ช่วยเทียบสเปกรุ่นทดแทนในกรณีที่อะไหล่เดิมเลิกผลิตหรือรอนาน เพียงส่งรหัส Part Number หรือขนาดหลักเพื่อตรวจสอบรุ่นที่ตรงกัน
+          </p>
         </div>
 
-        <div class="card-actions">
-          <a href="https://line.me/R/ti/p/@341qgcyu" target="_blank" class="btn btn-line">แอด LINE</a>
-          <a href="tel:0616191541" class="btn btn-call">โทรออกทันที</a>
+        <!-- Card 3 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7">
+          <div class="w-11 h-11 rounded-xl bg-blue-50 text-indblue flex items-center justify-center mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-navy mb-2">ออกใบเสนอราคารวดเร็ว พร้อมเอกสารจัดซื้อ B2B ครบถ้วน</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ตอบกลับรวดเร็ว ออกใบเสนอราคาไว รองรับการเปิดใบสั่งซื้อ (PO) ออกใบกำกับภาษีเต็มรูปแบบ และเงื่อนไขเครดิตเทอมสำหรับนิติบุคคล
+          </p>
+        </div>
+      </div>
+
+      <!-- Industries Served Strip -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="shrink-0">
+          <span class="text-xs font-bold uppercase tracking-wider text-indblue block">Industries We Serve</span>
+          <span class="text-sm font-bold text-navy">กลุ่มอุตสาหกรรมที่เรารองรับ</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full lg:w-auto">
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-slate-700">
+            อาหารและเครื่องดื่ม
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-slate-700">
+            ชิ้นส่วนยานยนต์
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-slate-700">
+            บรรจุภัณฑ์และสิ่งพิมพ์
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 text-center text-xs sm:text-sm font-medium text-slate-700">
+            เครื่องจักรและระบบออโตเมชั่น
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    &copy; 2026 United Automation Co., Ltd. &bull; Sales Engineer Portal (Supassara)
+  <!-- ==================== 7. DIGITAL BUSINESS CARD & INSTANT LINE OA QUOTATION BUILDER ==================== -->
+  <section id="contact" class="bg-slate-50 border-t border-slate-200 py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-10">
+        <span class="text-indblue font-semibold text-xs uppercase tracking-widest">Contact &amp; Quotation</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-navy mt-1">ติดต่อขอใบเสนอราคา &amp; นามบัตรดิจิทัล</h2>
+        <p class="text-slate-500 text-sm sm:text-base mt-1.5">
+          สแกน QR Code แอด LINE OA หรือกรอกรายการสินค้าด้านขวาเพื่อส่งข้อความขอราคาเข้าแชทได้ทันที
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Side (5 Cols): Clean Digital Business Card with QR Code -->
+        <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
+            <div class="w-14 h-14 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-xl shrink-0">
+              ส
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-navy leading-snug">สุภัสสรา (แจมมี่) — Supassara</h3>
+              <p class="text-sm font-semibold text-indblue">Sales Engineer | United Automation Co., Ltd.</p>
+            </div>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="py-5 space-y-3.5 text-sm border-b border-slate-100">
+            <div>
+              <span class="text-xs text-slate-400 block">โทรศัพท์ติดต่อโดยตรง</span>
+              <a href="tel:0616191541" class="font-bold text-navy text-base hover:text-indblue transition inline-block mt-0.5">
+                061-619-1541
+              </a>
+            </div>
+
+            <div>
+              <span class="text-xs text-slate-400 block">LINE Official Account</span>
+              <div class="flex items-center justify-between gap-2 mt-0.5">
+                <p class="font-semibold text-navy">UAT Parts by Jammy <span class="text-indblue font-bold">(@341qgcyu)</span></p>
+                <button type="button" onclick="copyLineId()" class="text-xs font-medium text-slate-600 hover:text-navy bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-md transition shrink-0">
+                  คัดลอก ID
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="text-xs text-slate-400 block">สำนักงาน</span>
+              <p class="font-medium text-slate-700 mt-0.5">ย่านบางนา - ลาซาล กรุงเทพฯ</p>
+            </div>
+          </div>
+
+          <!-- Built-in QR Code Visual Card for Desktop Scanning -->
+          <div class="my-5 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-4">
+            <div class="w-24 h-24 rounded-lg bg-white border border-slate-200 p-1.5 shrink-0 flex items-center justify-center">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fline.me%2Fti%2Fp%2F~%40341qgcyu"
+                alt="QR Code LINE OA @341qgcyu UAT Parts by Jammy"
+                class="w-full h-full object-contain"
+                onerror="handleQrFallback(this)"
+              />
+            </div>
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2 py-0.5 rounded mb-1">
+                Scan to Chat
+              </span>
+              <p class="text-xs font-bold text-navy">สแกนเพิ่มเพื่อน LINE OA</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+                ใช้กล้องมือถือสแกนเพื่อส่งรูปเนมเพลทหรือสอบถามราคาได้ทันที
+              </p>
+            </div>
+          </div>
+
+          <!-- Direct Add-LINE Button -->
+          <a href="https://line.me/ti/p/~@341qgcyu" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 bg-linegreen hover:bg-linegreenhover text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+            </svg>
+            <span>เพิ่มเพื่อน LINE OA (@341qgcyu)</span>
+          </a>
+        </div>
+
+        <!-- Right Side (7 Cols): Quick RFQ Message Generator Form -->
+        <div id="rfq-card" class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 transition">
+          <div class="mb-6 pb-4 border-b border-slate-100">
+            <h3 class="text-lg sm:text-xl font-bold text-navy">สร้างข้อความขอใบเสนอราคาด่วน (Quick RFQ)</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              กรอกรายละเอียดสินค้าด้านล่าง ระบบจะสร้างข้อความพร้อมส่งเข้าแชท <span class="font-semibold text-navy">UAT Parts by Jammy (@341qgcyu)</span> ให้อัตโนมัติ
+            </p>
+          </div>
+
+          <form id="rfq-form" class="space-y-4">
+            <div>
+              <label for="rfq-part" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">
+                Part Number / สินค้าที่ต้องการ <span class="text-red-500">*</span>
+              </label>
+              <input id="rfq-part" type="text" required placeholder="เช่น NSK 6205-2RS, NOK TC 35x55x11, กระบอกลม AirTAC SC"
+                     class="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-navy placeholder-slate-400 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-indblue focus:ring-2 focus:ring-blue-500/15 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="rfq-brand" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">ยี่ห้อ / ขนาด</label>
+                <input id="rfq-brand" type="text" placeholder="เช่น NSK, IKO, NOK หรือขนาด IDxODxW"
+                       class="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-navy placeholder-slate-400 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-indblue focus:ring-2 focus:ring-blue-500/15 transition" />
+              </div>
+              <div>
+                <label for="rfq-qty" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">จำนวน</label>
+                <input id="rfq-qty" type="text" placeholder="เช่น 10 ชิ้น / 2 กล่อง"
+                       class="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-navy placeholder-slate-400 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-indblue focus:ring-2 focus:ring-blue-500/15 transition" />
+              </div>
+            </div>
+
+            <div>
+              <label for="rfq-customer" class="block text-xs sm:text-sm font-semibold text-navy mb-1.5">บริษัท / เบอร์ติดต่อ</label>
+              <input id="rfq-customer" type="text" placeholder="เช่น บจก. เอบีซี อินดัสทรี (08x-xxx-xxxx)"
+                     class="w-full rounded-xl bg-slate-50/70 border border-slate-200 text-navy placeholder-slate-400 px-4 py-3 text-sm focus:bg-white focus:outline-none focus:border-indblue focus:ring-2 focus:ring-blue-500/15 transition" />
+            </div>
+
+            <!-- Two Functional Action Buttons -->
+            <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="submit"
+                      class="w-full inline-flex items-center justify-center gap-2 bg-linegreen hover:bg-linegreenhover text-white font-semibold text-sm py-3.5 px-5 rounded-xl transition">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                </svg>
+                <span>ส่งเข้าแชท LINE OA ทันที</span>
+              </button>
+
+              <button type="button" id="copy-rfq-btn"
+                      class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-navy font-semibold text-sm py-3.5 px-5 rounded-xl transition">
+                <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                </svg>
+                <span>คัดลอกข้อความขอราคา</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Formatted Message Preview Box -->
+          <div id="rfq-preview-box" class="hidden mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-navy">ตัวอย่างข้อความขอใบเสนอราคา</span>
+              <span class="text-[11px] font-medium text-green-700">พร้อมส่งเข้า @341qgcyu</span>
+            </div>
+            <pre id="rfq-preview-text" class="text-xs text-slate-700 whitespace-pre-wrap font-sans leading-relaxed bg-white p-3 rounded-lg border border-slate-200/80"></pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CORPORATE FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p class="font-medium text-slate-600">© 2026 บริษัท ยูไนเต็ด ออโตเมชั่น จำกัด (United Automation Co., Ltd.)</p>
+      <p>Part of Kian Ho Group &amp; RUH | UAT Parts by Jammy (@341qgcyu)</p>
+    </div>
   </footer>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-navy text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-xs sm:text-sm">
+    <span class="w-2 h-2 rounded-full bg-linegreen shrink-0"></span>
+    <span id="toast-msg">คัดลอกข้อความเรียบร้อยแล้ว</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: GENUINE SVG BRAND LOGOS & CATALOG ENGINE ==================== -->
   <script>
-    function filterProducts(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.product-item').forEach(item => {
-        if (category === 'all' || item.dataset.category === category) {
-          item.style.display = 'block';
+    // 1. Custom Inline SVG Brand Logos Dictionary (17 Genuine Industrial Brands)
+    const BRAND_LOGOS = {
+      'NSK': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="NSK Logo">
+                <text x="65" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="27" letter-spacing="-1" fill="#E60012">NSK</text>
+              </svg>`
+      },
+      'IKO': {
+        category: 'Bearings & Linear',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="IKO Logo">
+                <rect x="26" y="7" width="78" height="26" rx="2" fill="#004098"/>
+                <text x="65" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="2" fill="#FFFFFF">IKO</text>
+              </svg>`
+      },
+      'FAG': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="FAG Logo">
+                <rect x="24" y="7" width="82" height="26" rx="2" fill="#00893D"/>
+                <text x="65" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="2" fill="#FFFFFF">FAG</text>
+              </svg>`
+      },
+      'INA': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="INA Logo">
+                <rect x="24" y="7" width="82" height="26" rx="2" fill="#FFFFFF" stroke="#00893D" stroke-width="2.5"/>
+                <text x="65" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="2" fill="#00893D">INA</text>
+              </svg>`
+      },
+      'NTN': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="NTN Logo">
+                <text x="65" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="26" letter-spacing="1.5" fill="#003399">NTN</text>
+                <rect x="33" y="31" width="64" height="2.5" fill="#E60012"/>
+              </svg>`
+      },
+      'Koyo': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="Koyo Logo">
+                <text x="65" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="26" letter-spacing="-0.5" fill="#005BAC">Koyo</text>
+              </svg>`
+      },
+      'DAIDO METAL': {
+        category: 'Plain Bearings',
+        svg: `<svg viewBox="0 0 150 40" class="w-full h-full" role="img" aria-label="DAIDO METAL Logo">
+                <polygon points="16,20 26,10 36,20 26,30" fill="#004B93"/>
+                <polygon points="22,20 26,16 30,20 26,24" fill="#FFFFFF"/>
+                <text x="89" y="19" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="0.8" fill="#004B93">DAIDO</text>
+                <text x="89" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.5" fill="#334155">METAL</text>
+              </svg>`
+      },
+      'UBC': {
+        category: 'Bearings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="UBC Logo">
+                <rect x="24" y="7" width="82" height="26" rx="4" fill="#0B2240"/>
+                <text x="65" y="26" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="20" letter-spacing="2" fill="#FFFFFF">UBC</text>
+                <rect x="36" y="29" width="58" height="2" fill="#F59E0B"/>
+              </svg>`
+      },
+      'NOK': {
+        category: 'Industrial Seals',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="NOK Logo">
+                <circle cx="34" cy="20" r="10" fill="none" stroke="#D9001B" stroke-width="3.2"/>
+                <circle cx="34" cy="20" r="3" fill="#D9001B"/>
+                <text x="82" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#D9001B">NOK</text>
+              </svg>`
+      },
+      'Hallite': {
+        category: 'Hydraulic Seals',
+        svg: `<svg viewBox="0 0 140 40" class="w-full h-full" role="img" aria-label="Hallite Logo">
+                <rect x="14" y="10" width="6" height="20" rx="1" fill="#E30613"/>
+                <text x="78" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.3" fill="#003865">Hallite</text>
+              </svg>`
+      },
+      'SAKAGAMI': {
+        category: 'Pneumatic Seals',
+        svg: `<svg viewBox="0 0 150 40" class="w-full h-full" role="img" aria-label="SAKAGAMI Logo">
+                <rect x="10" y="9" width="130" height="22" rx="3" fill="#00529B"/>
+                <text x="75" y="24.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="14" letter-spacing="1.4" fill="#FFFFFF">SAKAGAMI</text>
+              </svg>`
+      },
+      'KHS': {
+        category: 'Seals & O-Rings',
+        svg: `<svg viewBox="0 0 130 40" class="w-full h-full" role="img" aria-label="KHS Logo">
+                <circle cx="32" cy="20" r="9" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+                <text x="80" y="27" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="#1E3A8A">KHS</text>
+              </svg>`
+      },
+      'Parker': {
+        category: 'Seals & O-Rings',
+        svg: `<svg viewBox="0 0 140 40" class="w-full h-full" role="img" aria-label="Parker Logo">
+                <rect x="14" y="8" width="112" height="24" rx="2" fill="#FFB81C"/>
+                <text x="70" y="26.5" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="20" letter-spacing="0.3" fill="#111827">Parker</text>
+              </svg>`
+      },
+      'KURODA JENATEC': {
+        category: 'Ball Screws',
+        svg: `<svg viewBox="0 0 160 40" class="w-full h-full" role="img" aria-label="KURODA JENATEC Logo">
+                <text x="80" y="19" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="15.5" letter-spacing="1.2" fill="#003D7C">KURODA</text>
+                <text x="80" y="31" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5" letter-spacing="2.2" fill="#D9232E">JENATEC</text>
+              </svg>`
+      },
+      'WON SHAFT': {
+        category: 'Linear Shafts',
+        svg: `<svg viewBox="0 0 150 40" class="w-full h-full" role="img" aria-label="WON SHAFT Logo">
+                <text x="75" y="20" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="17" letter-spacing="1" fill="#004C97">WON</text>
+                <text x="75" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10" letter-spacing="2.4" fill="#475569">SHAFT</text>
+              </svg>`
+      },
+      'AirTAC': {
+        category: 'Pneumatics',
+        svg: `<svg viewBox="0 0 140 40" class="w-full h-full" role="img" aria-label="AirTAC Logo">
+                <text x="70" y="28" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="24" letter-spacing="-0.3" fill="#00479D">Air<tspan fill="#E60012">TAC</tspan></text>
+              </svg>`
+      },
+      'SAKAGUCHI': {
+        category: 'Industrial Heaters',
+        svg: `<svg viewBox="0 0 155 40" class="w-full h-full" role="img" aria-label="SAKAGUCHI Logo">
+                <path d="M16 26 Q21 12 26 26 T36 26" fill="none" stroke="#E60012" stroke-width="2.6" stroke-linecap="round"/>
+                <text x="94" y="25" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.8" fill="#1E293B">SAKAGUCHI</text>
+              </svg>`
+      }
+    };
+
+    // Helper to render SVG logo markup cleanly
+    function getBrandLogoHtml(brandKey, sizeClass = 'h-7 w-24') {
+      const entry = BRAND_LOGOS[brandKey];
+      if (!entry) return `<span class="text-xs font-bold text-navy">${brandKey}</span>`;
+      return `<div class="${sizeClass} inline-flex items-center justify-center">${entry.svg}</div>`;
+    }
+
+    // 2. Render Miniature SVG Logos Inside the 4 Category Cards
+    const CATEGORY_BRAND_MAP = {
+      bearings: ['NSK', 'IKO', 'INA', 'FAG', 'NTN', 'Koyo', 'DAIDO METAL', 'UBC'],
+      seals: ['NOK', 'Hallite', 'SAKAGAMI', 'KHS', 'Parker'],
+      linear: ['IKO', 'KURODA JENATEC', 'WON SHAFT'],
+      pneumatics: ['AirTAC', 'SAKAGUCHI']
+    };
+
+    Object.entries(CATEGORY_BRAND_MAP).forEach(([catKey, brands]) => {
+      const container = document.getElementById(`cat-logos-${catKey}`);
+      if (!container) return;
+      container.innerHTML = brands.map(b => `
+        <span class="inline-flex items-center justify-center bg-slate-50 border border-slate-200/90 rounded-md px-1.5 py-0.5 h-6 w-14">
+          ${BRAND_LOGOS[b].svg}
+        </span>
+      `).join('');
+    });
+
+    // 3. Render 17 Genuine SVG Brand Logo Tiles in Section 6
+    const brandGridEl = document.getElementById('brand-logo-grid');
+    if (brandGridEl) {
+      brandGridEl.innerHTML = Object.entries(BRAND_LOGOS).map(([brandName, info]) => `
+        <button type="button" onclick="filterByBrand('${brandName}')"
+                title="กรองดูสินค้าแบรนด์ ${brandName}"
+                class="bg-white border border-slate-200 hover:border-indblue hover:shadow-xs rounded-xl p-3 flex flex-col items-center justify-between gap-1.5 transition group">
+          <div class="h-9 w-full flex items-center justify-center px-1 group-hover:scale-105 transition-transform">
+            ${info.svg}
+          </div>
+          <span class="block text-[10px] font-medium text-slate-400 group-hover:text-indblue transition">${info.category}</span>
+        </button>
+      `).join('');
+    }
+
+    // 4. 10 Real Manufacturer Products Data
+    const FEATURED_PRODUCTS = [
+      {
+        id: 'nsk-6200',
+        category: 'bearings',
+        brand: 'NSK',
+        searchBrands: ['NSK'],
+        titleEn: 'NSK Deep Groove Ball Bearing (6200 / 6300 Series)',
+        titleTh: 'ตลับลูกปืนเม็ดกลมร่องลึก NSK ของแท้',
+        desc: 'รองรับงานรอบจัด แรงเสียดทานต่ำ มีทั้งฝาเปิด ฝาเหล็ก (ZZ) และฝายางกันฝุ่น (DDU / 2RS)',
+        image: 'https://media.rs-online.com/image/upload/b_rgb:FFFFFF,c_pad,dpr_2.625,f_auto,h_214,q_auto,w_380/c_pad,h_214,w_380/R4089704-01?pgw=1',
+        keywords: 'nsk deep groove ball bearing 6200 6300 6205 zz ddu 2rs ตลับลูกปืนเม็ดกลมร่องลึก มอเตอร์ไฟฟ้า'
+      },
+      {
+        id: 'fag-nu',
+        category: 'bearings',
+        brand: 'FAG',
+        searchBrands: ['FAG', 'INA'],
+        titleEn: 'FAG Cylindrical Roller Bearing (NU / NJ Series)',
+        titleTh: 'ตลับลูกปืนเม็ดทรงกระบอกรับโหลดสูง FAG / INA',
+        desc: 'ออกแบบรับแรงในแนวรัศมีสูงและรอบจัด เหมาะสำหรับห้องเกียร์ ปั๊มอุตสาหกรรม และมอเตอร์ขนาดใหญ่',
+        image: 'https://www.schaeffler.co.th/remotemedien/media/_shared_media_rwd/05_products_services_1/industrial_products_services/rolling_and_plain_bearings/cylindrical_roller_bearings_with_optimized_rib_contact/00017623_16_9-schaeffler-products-cylindrical-roller-bearings-with-optimized-rib-contact-cylindrical-roller-bearings.jpg_1_rwd_800.jpg',
+        keywords: 'fag ina cylindrical roller bearing nu nj series ตลับลูกปืนเม็ดทรงกระบอกรับโหลดสูง ห้องเกียร์'
+      },
+      {
+        id: 'ucp-unit',
+        category: 'bearings',
+        brand: 'NTN',
+        secondaryBrands: ['Koyo', 'UBC'],
+        searchBrands: ['NTN', 'Koyo', 'UBC', 'DAIDO METAL'],
+        titleEn: 'Pillow Block Bearing Unit (UCP / UCF Series)',
+        titleTh: 'ตลับลูกปืนตุ๊กตาพร้อมเสื้อ NTN / Koyo / UBC',
+        desc: 'ติดตั้งสะดวกพร้อมซีลกันฝุ่นและหัวอัดจาระบี เหมาะสำหรับระบบสายพานลำเลียงและพัดลมอุตสาหกรรม',
+        image: 'https://cad.timken.com/Asset/UCP.jpg',
+        keywords: 'pillow block bearing unit ucp ucf ntn koyo ubc daido metal ตลับลูกปืนตุ๊กตาพร้อมเสื้อ สายพานลำเลียง'
+      },
+      {
+        id: 'iko-lwl',
+        category: 'linear',
+        brand: 'IKO',
+        searchBrands: ['IKO', 'WON SHAFT'],
+        titleEn: 'IKO Miniature Linear Way Guide Rail & Block (LWL / LWLF Series)',
+        titleTh: 'ชุดรางเลื่อนลิเนียร์ไกด์ความแม่นยำสูง IKO',
+        desc: 'ขนาดกะทัดรัด เคลื่อนที่แนวตรงลื่นไหลแม่นยำสูง เหมาะสำหรับงานประกอบชิ้นส่วนและระบบอัตโนมัติ',
+        image: 'https://www.tuli-shop.com/media/catalog/product/cache/1/image/654x654/9df78eab33525d08d6e5fb8d27136e95/i/k/iko_lwl_block.webp',
+        keywords: 'iko miniature linear way guide rail block lwl lwlf won shaft ชุดรางเลื่อนลิเนียร์ไกด์'
+      },
+      {
+        id: 'kuroda-ballscrew',
+        category: 'linear',
+        brand: 'KURODA JENATEC',
+        searchBrands: ['KURODA JENATEC', 'WON SHAFT'],
+        titleEn: 'KURODA JENATEC Precision Ground Ball Screw Assembly',
+        titleTh: 'บอลสกรูความเที่ยงตรงสูง KURODA JENATEC',
+        desc: 'ถ่ายทอดกำลังและกำหนดตำแหน่งด้วยความแม่นยำสูง ลดระยะคลอนสำหรับเครื่องจักรอัตโนมัติและแขนกล',
+        image: 'https://hiwin.com/wp-content/uploads/2026/08/ballscrews-precision-ground-900x900.png',
+        keywords: 'kuroda jenatec precision ground ball screw assembly won shaft บอลสกรู เพลาชุบแข็ง'
+      },
+      {
+        id: 'nok-oilseal',
+        category: 'seals',
+        brand: 'NOK',
+        searchBrands: ['NOK', 'KHS'],
+        titleEn: 'NOK Rubber Oil Seal (TC / TB Series)',
+        titleTh: 'ออยล์ซีลกันน้ำมันมาตรฐานญี่ปุ่น NOK',
+        desc: 'ซีลกันน้ำมันและกันฝุ่นแบบมีสปริงรัดปากซีล วัสดุ NBR และ Viton (FKM) ทนความร้อนและสารเคมี',
+        image: 'https://www.allworldmachinery.com/ecomm_images/items/medium/tc-105x120x8.png',
+        keywords: 'nok rubber oil seal tc tb khs ออยล์ซีลกันน้ำมันมาตรฐานญี่ปุ่น nbr viton'
+      },
+      {
+        id: 'hallite-780',
+        category: 'seals',
+        brand: 'Hallite',
+        secondaryBrands: ['SAKAGAMI'],
+        searchBrands: ['Hallite', 'SAKAGAMI'],
+        titleEn: 'Hallite 780 Double-Acting Hydraulic Piston Seal',
+        titleTh: 'ซีลกระบอกไฮดรอลิกและนิวเมติกส์ Hallite / SAKAGAMI',
+        desc: 'ซีลลูกสูบสองทิศทางพร้อมแหวนกันสึก ทนแรงดันสูงและลดการรั่วซึมในกระบอกไฮดรอลิกอุตสาหกรรม',
+        image: 'https://hallite.com/global/type_image_profile/double_acting_piston_seals/c780.png',
+        keywords: 'hallite 780 double acting hydraulic piston seal sakagami ซีลกระบอกไฮดรอลิกและนิวเมติกส์'
+      },
+      {
+        id: 'parker-oring',
+        category: 'seals',
+        brand: 'Parker',
+        searchBrands: ['Parker', 'KHS'],
+        titleEn: 'Parker Nitrile / Viton O-Ring & Seal Kit',
+        titleTh: 'โอริงเกรดอุตสาหกรรมทนสารเคมีและอุณหภูมิสูง Parker',
+        desc: 'โอริงมาตรฐานสากล (AS568 / Metric) วัสดุ NBR, FKM (Viton), EPDM และ Silicone สำหรับงานซ่อมบำรุง',
+        image: 'https://cdn.mscdirect.com/global/images/ProductImages/7613404-11.jpg',
+        keywords: 'parker nitrile viton o-ring seal kit khs โอริงเกรดอุตสาหกรรมทนสารเคมี'
+      },
+      {
+        id: 'airtac-sc',
+        category: 'pneumatics',
+        brand: 'AirTAC',
+        searchBrands: ['AirTAC'],
+        titleEn: 'AirTAC SC Series Standard Pneumatic Cylinder',
+        titleTh: 'กระบอกลมนิวเมติกส์มาตรฐาน AirTAC',
+        desc: 'กระบอกลมมาตรฐาน ISO รองรับแรงดันคงที่ แข็งแรงทนทาน มีครบทุกขนาด Bore Size และระยะชัก',
+        image: 'https://global.airtac.com/upload/SC-Series-Cylinder-202204221152579002.JPG',
+        keywords: 'airtac sc series standard pneumatic cylinder กระบอกลมนิวเมติกส์มาตรฐาน'
+      },
+      {
+        id: 'airtac-4v210',
+        category: 'pneumatics',
+        brand: 'AirTAC',
+        secondaryBrands: ['SAKAGUCHI'],
+        searchBrands: ['AirTAC', 'SAKAGUCHI'],
+        titleEn: 'AirTAC 4V210 Series Pneumatic Solenoid Valve',
+        titleTh: 'โซลินอยด์วาล์วควบคุมลม AirTAC',
+        desc: 'วาล์วควบคุมทิศทางลม 5/2 และ 5/3 ตอบสนองไว รองรับแรงดันไฟฟ้า 24VDC และ 220VAC พร้อมชุดกรองลม FRL',
+        image: 'https://northpower.co.th/cdn/shop/files/4V_c7a36cda-bc82-46bf-9900-fdd0f1deed24.png?v=1739427914',
+        keywords: 'airtac 4v210 series pneumatic solenoid valve frl sakaguchi โซลินอยด์วาล์วควบคุมลม'
+      }
+    ];
+
+    // Render 10 Featured Product Cards with SVG Manufacturer Logo Badges
+    const productGridEl = document.getElementById('product-grid');
+    if (productGridEl) {
+      productGridEl.innerHTML = FEATURED_PRODUCTS.map(item => {
+        const brandLabel = [item.brand, ...(item.secondaryBrands || [])].join(' / ');
+        const allSearchBrands = item.searchBrands.join(' ').toLowerCase();
+        const searchIndex = `${item.titleEn} ${item.titleTh} ${item.keywords} ${allSearchBrands}`.toLowerCase();
+
+        return `
+          <article data-category="${item.category}"
+                   data-brands="${item.searchBrands.join(',')}"
+                   data-search="${searchIndex}"
+                   class="product-card group bg-white border border-slate-200 hover:border-indblue rounded-2xl overflow-hidden flex flex-col justify-between transition">
+            <div>
+              <!-- Clean White Manufacturer Product Photo Container -->
+              <div class="aspect-[4/3] bg-white border-b border-slate-100 p-4 flex items-center justify-center overflow-hidden relative">
+                <img
+                  src="${item.image}"
+                  alt="${item.titleEn}"
+                  class="w-full h-full object-contain group-hover:scale-105 transition duration-300"
+                  onerror="handleImageFallback(this, '${item.brand}')"
+                />
+              </div>
+
+              <div class="p-5">
+                <!-- Genuine Manufacturer SVG Logo Badge -->
+                <div class="flex items-center gap-2 mb-3">
+                  <div class="h-7 px-2 rounded-md bg-slate-50 border border-slate-200/80 inline-flex items-center justify-center">
+                    <div class="w-16 h-5 flex items-center justify-center">
+                      ${BRAND_LOGOS[item.brand].svg}
+                    </div>
+                  </div>
+                  ${(item.secondaryBrands || []).map(sb => `
+                    <div class="h-7 px-1.5 rounded-md bg-slate-50 border border-slate-200/80 inline-flex items-center justify-center">
+                      <div class="w-14 h-5 flex items-center justify-center">
+                        ${BRAND_LOGOS[sb].svg}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <h3 class="font-bold text-navy text-sm sm:text-[15px] leading-snug">${item.titleEn}</h3>
+                <p class="text-xs font-semibold text-indblue mt-1 mb-2">${item.titleTh}</p>
+                <p class="text-xs text-slate-500 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <button type="button" onclick="prefillRfq('${item.titleEn.replace(/'/g, "\\'")}', '${brandLabel}')"
+                      class="w-full py-2.5 px-3 rounded-xl border border-slate-200 hover:border-indblue hover:bg-indblue text-navy hover:text-white text-xs font-semibold transition">
+                ขอราคา / สอบถามสเปก
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 5. Graceful SVG Image Fallback Handler (Zero broken images)
+    function handleImageFallback(imgEl, label) {
+      imgEl.onerror = null;
+      const safeLabel = encodeURIComponent(label || 'Industrial Part');
+      imgEl.src = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' fill='%23F8FAFC'/%3E%3Cg stroke='%2394A3B8' stroke-width='2' fill='none'%3E%3Ccircle cx='200' cy='112' r='34'/%3E%3Ccircle cx='200' cy='112' r='14'/%3E%3Cpath d='M200 68v10M200 146v10M156 112h10M234 112h10'/%3E%3C/g%3E%3Ctext x='200' y='182' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='600' fill='%23475569'%3E${safeLabel}%3C/text%3E%3C/svg%3E`;
+      imgEl.classList.remove('object-cover');
+      imgEl.classList.add('object-contain');
+    }
+
+    function handleQrFallback(imgEl) {
+      imgEl.onerror = null;
+      imgEl.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23FFFFFF'/%3E%3Crect x='16' y='16' width='44' height='44' fill='none' stroke='%230F172A' stroke-width='6'/%3E%3Crect x='28' y='28' width='20' height='20' fill='%230F172A'/%3E%3Crect x='100' y='16' width='44' height='44' fill='none' stroke='%230F172A' stroke-width='6'/%3E%3Crect x='112' y='28' width='20' height='20' fill='%230F172A'/%3E%3Crect x='16' y='100' width='44' height='44' fill='none' stroke='%230F172A' stroke-width='6'/%3E%3Crect x='28' y='112' width='20' height='20' fill='%230F172A'/%3E%3Ctext x='118' y='125' text-anchor='middle' font-family='sans-serif' font-size='11' font-weight='700' fill='%2306C755'%3ELINE%3C/text%3E%3C/svg%3E";
+    }
+
+    // 6. Mobile Navigation Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 7. Interactive Catalog Filter & Live Search
+    let activeCategory = 'all';
+    let activeBrand = '';
+    let searchQuery = '';
+
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const productCards = document.querySelectorAll('.product-card');
+    const productSearchInput = document.getElementById('product-search');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+    const visibleCountEl = document.getElementById('visible-count');
+    const resetAllBtn = document.getElementById('reset-all-btn');
+    const emptyStateEl = document.getElementById('empty-state');
+    const emptyStateTitle = document.getElementById('empty-state-title');
+
+    function updateTabStyles() {
+      filterTabs.forEach(tab => {
+        const isMatch = tab.getAttribute('data-filter') === activeCategory && !activeBrand;
+        if (isMatch) {
+          tab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+          tab.classList.add('bg-navy', 'text-white');
         } else {
-          item.style.display = 'none';
+          tab.classList.remove('bg-navy', 'text-white');
+          tab.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
         }
       });
     }
 
-    function copyLineId(btn) {
-      navigator.clipboard.writeText('@341qgcyu').then(() => {
-        btn.textContent = 'คัดลอกแล้ว!';
-        setTimeout(() => { btn.textContent = 'คัดลอก'; }, 2000);
+    function applyProductFilters() {
+      updateTabStyles();
+      const query = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      productCards.forEach(card => {
+        const cardCat = card.getAttribute('data-category');
+        const cardBrands = (card.getAttribute('data-brands') || '').split(',');
+        const searchableText = (card.getAttribute('data-search') || '').toLowerCase();
+
+        const matchesCategory = activeCategory === 'all' || cardCat === activeCategory;
+        const matchesBrand = !activeBrand || cardBrands.includes(activeBrand);
+        const matchesQuery = !query || searchableText.includes(query);
+
+        if (matchesCategory && matchesBrand && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
       });
+
+      if (activeBrand) {
+        visibleCountEl.textContent = `แบรนด์ ${activeBrand}: แสดง ${visibleCount} รายการ`;
+      } else {
+        visibleCountEl.textContent = `แสดง ${visibleCount} รายการ`;
+      }
+
+      if (visibleCount === 0) {
+        emptyStateTitle.textContent = activeBrand
+          ? `สินค้าแบรนด์ ${activeBrand} พร้อมเช็กสต็อกทุกรุ่น`
+          : 'ไม่พบรายการสินค้าที่ตรงกับคำค้นหา';
+      }
+
+      emptyStateEl.classList.toggle('hidden', visibleCount > 0);
+      clearSearchBtn.classList.toggle('hidden', !query);
+      resetAllBtn.classList.toggle('hidden', activeCategory === 'all' && !activeBrand && !query);
     }
 
-    function copyRFQ() {
-      const part = document.getElementById('rfqPart').value.trim() || '-';
-      const brand = document.getElementById('rfqBrand').value.trim() || 'ไม่ระบุ / เทียบสเปกได้';
-      const qty = document.getElementById('rfqQty').value.trim() || '-';
-      const company = document.getElementById('rfqCompany').value.trim() || '-';
-
-      const msg =
-        `สอบถามราคา / เช็กสต็อก (United Automation)
-` +
-        `• รหัสสินค้า/สเปก: ${part}
-` +
-        `• แบรนด์: ${brand}
-` +
-        `• จำนวน: ${qty}
-` +
-        `• ผู้ติดต่อ/บริษัท: ${company}`;
-
-      navigator.clipboard.writeText(msg).then(() => {
-        const fb = document.getElementById('rfqFeedback');
-        fb.style.display = 'block';
-        setTimeout(() => { fb.style.display = 'none'; }, 4000);
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.getAttribute('data-filter');
+        activeBrand = '';
+        applyProductFilters();
       });
+    });
+
+    productSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      activeBrand = '';
+      applyProductFilters();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      productSearchInput.value = '';
+      applyProductFilters();
+    });
+
+    function resetAllFilters() {
+      activeCategory = 'all';
+      activeBrand = '';
+      searchQuery = '';
+      productSearchInput.value = '';
+      applyProductFilters();
     }
+
+    resetAllBtn.addEventListener('click', resetAllFilters);
+
+    // Click Category Card -> Filter & Scroll to Catalog
+    function selectCategoryAndScroll(category) {
+      activeCategory = category;
+      activeBrand = '';
+      searchQuery = '';
+      productSearchInput.value = '';
+      applyProductFilters();
+
+      const catalogSection = document.getElementById('catalog');
+      if (catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Click Brand SVG Tile -> Filter by Brand & Scroll to Catalog
+    function filterByBrand(brandName) {
+      activeCategory = 'all';
+      activeBrand = brandName;
+      searchQuery = '';
+      productSearchInput.value = brandName;
+      applyProductFilters();
+
+      const catalogSection = document.getElementById('catalog');
+      if (catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      showToast(`กรองสินค้าแบรนด์ ${brandName} แล้ว`);
+    }
+
+    // 8. Pre-fill Quick RFQ Form & Smooth Scroll
+    function prefillRfq(productName, brands) {
+      const partInput = document.getElementById('rfq-part');
+      const brandInput = document.getElementById('rfq-brand');
+      const rfqCard = document.getElementById('rfq-card');
+
+      if (partInput) partInput.value = productName;
+      if (brandInput) brandInput.value = brands;
+
+      if (rfqCard) {
+        rfqCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        rfqCard.classList.add('ring-2', 'ring-indblue');
+        setTimeout(() => rfqCard.classList.remove('ring-2', 'ring-indblue'), 1400);
+      }
+      if (partInput) {
+        setTimeout(() => partInput.focus(), 500);
+      }
+    }
+
+    // 9. Clipboard Helper & Toast Notification
+    function copyTextToClipboard(text) {
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function copyLineId() {
+      if (copyTextToClipboard('@341qgcyu')) {
+        showToast('คัดลอก LINE OA ID: @341qgcyu เรียบร้อยแล้ว');
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // 10. Quick RFQ Message Generator & Direct LINE OA Submission
+    const rfqForm = document.getElementById('rfq-form');
+    const copyRfqBtn = document.getElementById('copy-rfq-btn');
+    const rfqPreviewBox = document.getElementById('rfq-preview-box');
+    const rfqPreviewText = document.getElementById('rfq-preview-text');
+
+    function buildFormattedRfqMessage() {
+      const part = document.getElementById('rfq-part').value.trim();
+      const brand = document.getElementById('rfq-brand').value.trim() || 'ยังไม่ระบุ';
+      const qty = document.getElementById('rfq-qty').value.trim() || 'ยังไม่ระบุ';
+      const customer = document.getElementById('rfq-customer').value.trim() || 'ลูกค้าจากเว็บไซต์';
+
+      return [
+        'สวัสดีค่ะ/ครับ ขอเช็กสต็อกและขอใบเสนอราคาสินค้า',
+        `• Part Number / สินค้า: ${part || 'ขอสอบถามสเปกสินค้า'}`,
+        `• ยี่ห้อ / ขนาด: ${brand}`,
+        `• จำนวน: ${qty}`,
+        `• บริษัท / เบอร์ติดต่อ: ${customer}`
+      ].join('\n');
+    }
+
+    rfqForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formattedMessage = buildFormattedRfqMessage();
+      rfqPreviewText.textContent = formattedMessage;
+      rfqPreviewBox.classList.remove('hidden');
+      copyTextToClipboard(formattedMessage);
+
+      const lineUrl = `https://line.me/R/oaMessage/@341qgcyu/?${encodeURIComponent(formattedMessage)}`;
+      window.open(lineUrl, '_blank', 'noopener,noreferrer');
+      showToast('กำลังเปิดแชท LINE OA (@341qgcyu) พร้อมข้อความขอราคา');
+    });
+
+    copyRfqBtn.addEventListener('click', () => {
+      const partInput = document.getElementById('rfq-part');
+      if (!partInput.value.trim()) {
+        partInput.focus();
+        showToast('กรุณากรอก Part Number หรือชื่อสินค้าที่ต้องการก่อนคัดลอก');
+        return;
+      }
+      const formattedMessage = buildFormattedRfqMessage();
+      rfqPreviewText.textContent = formattedMessage;
+      rfqPreviewBox.classList.remove('hidden');
+
+      if (copyTextToClipboard(formattedMessage)) {
+        showToast('คัดลอกข้อความขอใบเสนอราคาเรียบร้อยแล้ว');
+      }
+    });
   </script>
 </body>
 </html>
