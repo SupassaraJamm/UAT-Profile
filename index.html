@@ -959,6 +959,25 @@
       return { id: idx, partNo, brand, type, desc, mainGroup, fullPart, searchStr, status: 'พร้อมส่ง' };
     });
 
+    // แปลงตัวย่อยี่ห้อจาก Excel/Sheets ให้ตรงกับชื่อเต็มบนหน้าเว็บ
+    const BRAND_ALIAS = {
+      'HAL': 'HALLITE',
+      'SKGM': 'SAKAGAMI',
+      'MD': 'DAIDO METAL'
+    };
+
+    function normalizeBrand(b) {
+      const upper = (b || '').trim().toUpperCase();
+      return BRAND_ALIAS[upper] || upper;
+    }
+
+    // ลำดับความสำคัญเมื่อมีหลาย Bin ซ้ำกัน (มีของพร้อมส่ง ให้ชนะสินค้าเหลือน้อย)
+    function statusPriority(s) {
+      if (s.includes('พร้อมส่ง')) return 3;
+      if (s.includes('เหลือน้อย') || s.includes('ใกล้หมด')) return 2;
+      return 1;
+    }
+
     // Helper: ดึงข้อมูลสถานะล่าสุดจาก Google Sheets CSV
     async function syncStockFromGoogleSheets() {
       if (!STOCK_CSV_URL || !STOCK_CSV_URL.startsWith('http')) return;
@@ -969,27 +988,31 @@
         const lines = csvText.trim().split(/\r?\n/);
         if (lines.length < 2) return;
 
-        // สร้าง Map จากคอลัมน์ Part Number | Brand | Type | Status
         const statusMap = {};
         for (let i = 1; i < lines.length; i++) {
           const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
           const partNo = (cols[0] || '').toUpperCase();
-          const brand = (cols[1] || '').toUpperCase();
+          const brand = normalizeBrand(cols[1]);
           const type = (cols[2] || '').toUpperCase();
           const status = cols[3] || '';
           if (!partNo || !status) continue;
 
-          // รองรับการจับคู่ทั้งแบบตรง Part+Brand+Type และแบบ Part+Brand
-          statusMap[`${partNo}|${brand}|${type}`] = status;
-          if (!statusMap[`${partNo}|${brand}`]) {
-            statusMap[`${partNo}|${brand}`] = status;
+          const k1 = `${partNo}|${brand}|${type}`;
+          const k2 = `${partNo}|${brand}`;
+
+          if (!statusMap[k1] || statusPriority(status) > statusPriority(statusMap[k1])) {
+            statusMap[k1] = status;
+          }
+          if (!statusMap[k2] || statusPriority(status) > statusPriority(statusMap[k2])) {
+            statusMap[k2] = status;
           }
         }
 
         let updatedCount = 0;
         ALL_ITEMS.forEach(item => {
-          const k1 = `${item.partNo.toUpperCase()}|${item.brand.toUpperCase()}|${item.type.toUpperCase()}`;
-          const k2 = `${item.partNo.toUpperCase()}|${item.brand.toUpperCase()}`;
+          const b = normalizeBrand(item.brand);
+          const k1 = `${item.partNo.toUpperCase()}|${b}|${item.type.toUpperCase()}`;
+          const k2 = `${item.partNo.toUpperCase()}|${b}`;
           const newStatus = statusMap[k1] || statusMap[k2];
           if (newStatus) {
             item.status = newStatus;
