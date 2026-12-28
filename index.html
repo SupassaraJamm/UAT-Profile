@@ -699,7 +699,7 @@
         </p>
       </div>
 
-      <!-- TABLE VIEW ONLY (No Card View & No View Switcher) -->
+      <!-- TABLE VIEW ONLY -->
       <div id="catalog-table-container" class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -935,15 +935,19 @@
     <span id="toast-msg">คัดลอกข้อความเรียบร้อยแล้ว</span>
   </div>
 
-  <!-- ==================== JAVASCRIPT: 765 IN-STOCK ITEMS CATALOG ENGINE ==================== -->
+  <!-- ==================== JAVASCRIPT: 765 IN-STOCK ITEMS CATALOG ENGINE + GOOGLE SHEETS SYNC ==================== -->
   <script>
-    // 1. Exact Embedded Warehouse Inventory Dataset (765 In-Stock Items — No quantities or prices)
+    // ------------------------------------------------------------------
+    // ⚙️ ลิงก์ Google Sheets (Publish to web > เฉพาะแท็บ Public > CSV)
+    // ------------------------------------------------------------------
+    const STOCK_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROQA_5IolDYAOud7Ap-5RzvMS3-U6PTU7DRCgDRxG0Mz8r3UJJ36Pszd8svfs78H76-In_8UDd0Is5/pub?gid=1&single=true&output=csv";
+
+    // 1. Exact Embedded Warehouse Inventory Dataset (Fallback & Base Data)
     const INVENTORY_DATA = {"brands":["DAIDO METAL","EZO","FAG","Hallite","IKO","KOYO","NOK","NSK","NTN","SAKAGAMI"],"descs":["AUTOMOTIVE BEARING","BALL BEARINGS","BALL SCREW SUPPORT BEARINGS","BEARING UNIT","BUFFER SEAL","CAM FOLLOWER","CYLINDRICAL ROLLER BEARING","HYDRAULIC SEAL","INCH TAPERED ROLLER BEARING","INNER RING/INNER RACE","METRIC TAPERED ROLLER BEARING","MINIATURE BEARING","NEEDLE ROLLER BEARING","OIL SEAL","ONE WAY CLUTCH","ROD END","SPHERICAL BUSHING","SPHERICAL ROLLER BEARING","THRUST BEARING","THRUST WASHER","WIPER SEAL / DUST SEAL"],"items":[["1.1/2X1.7/8X3/8",0,"UPO",7],["1.1/2X2X3/8",0,"UPO",7],["1.3/4X2.1/4X3/8",0,"UPO",7],["1.5/8X2X5/16",0,"UPO",7],["100X115X9",0,"UPO",7],["100X120X12",0,"UPO",7],["110X125X10",0,"UPO",7],["110X125X9",0,"UPO",7],["1X1.1/4X1/4",0,"UPO",7],["2.1/4X2.3/4X3/8",0,"UPO",7],["2.3/8X2.7/8X3/8",0,"UPO",7],["28X38X8",0,"UPO",7],["2X2.1/2X3/8",0,"UPO",7],["3.1/2X4X3/8",0,"UPO",7],["35X45X10",0,"UPO",7],["35X45X6",0,"UPO",7],["36X44X8",0,"UPO",7],["40X48X6",0,"UPO",7],["40X48X8",0,"UPO",7],["40X50X8",0,"UPO",7],["40X55X10",0,"UPO",7],["40X55X9",0,"UPO",7],["40X60X12",0,"UPO",7],["45X53X8",0,"UPO",7],["45X55X10",0,"UPO",7],["45X65X12",0,"UPO",7],["50X60X10",0,"UPO",7],["50X60X6",0,"UPO",7],["50X60X7.3",0,"UPO",7],["50X63X10",0,"UPO",7],["50X63X8",0,"UPO",7],["50X65X10",0,"UPO",7],["50X65X9",0,"UPO",7],["50X70X12",0,"UPO",7],["55X65X6",0,"UPO",7],["55X68X10",0,"UPO",7],["55X70X9",0,"UPO",7],["55X75X12",0,"UPO",7],["56X66X10",0,"UPO",7],["60X70X10",0,"UPO",7],["60X70X12",0,"UPO",7],["60X73X10",0,"UPO",7],["60X75X9",0,"UPO",7],["65X75X10",0,"UPO",7],["65X78X10",0,"UPO",7],["65X80X10",0,"UPO",7],["65X80X12",0,"UPO",7],["65X80X9",0,"UPO",7],["70X83X10",0,"UPO",7],["70X85X10",0,"UPO",7],["70X85X9",0,"UPO",7],["75X88X10",0,"UPO",7],["75X90X9",0,"UPO",7],["80X100X12",0,"UPO",7],["80X90X8",0,"UPO",7],["80X93X10",0,"UPO",7],["80X95X10",0,"UPO",7],["80X95X9",0,"UPO",7],["85X100X10",0,"UPO",7],["85X100X9",0,"UPO",7],["90X105X10",0,"UPO",7],["90X105X9",0,"UPO",7],["95X110X9",0,"UPO",7],["95X115X12",0,"UPO",7],["D-1",0,"D",20],["D-1.1/2",0,"D",20],["D-1.1/4",0,"D",20],["D-2.1/2",0,"D",20],["605",1,"ZZ",11],["606",1,"2RS",11],["606",1,"HZZ",11],["606",1,"ZZ",11],["607",1,"2RS",11],["607",1,"HZZ",11],["607",1,"ZZ",11],["608",1,"2RS",11],["608",1,"HZZ",11],["608",1,"ZZ",11],["609",1,"2RS",11],["609",1,"ZZ",11],["624",1,"HZZ",11],["624",1,"ZZ",11],["625",1,"2RS",11],["625",1,"ZZ",11],["626",1,"2RS",11],["626",1,"HZZ",11],["626",1,"ZZ",11],["627",1,"ZZ",11],["628",1,"2RS",11],["628",1,"H2RS",11],["628",1,"HZZ",11],["628",1,"ZZ",11],["629",1,"ZZ",11],["635",1,"H2RS",11],["635",1,"ZZ",11],["636",1,"ZZ",11],["681",1,"XZZ",11],["683",1,"ZZ",11],["684",1,"ZZ",11],["685",1,"HZZ",11],["686",1,"2RS",1],["686",1,"HZZ",11],["687",1,"ZZ",11],["688",1,"2RS",11],["688",1,"H2RS",11],["688",1,"HZZ",11],["688",1,"ZZW6",11],["689",1,"2RS",11],["692",1,"ZZ",11],["693",1,"ZZ",11],["694",1,"ZZ",11],["695",1,"ZZ",11],["696",1,"HZZ",11],["696",1,"ZZ",11],["697",1,"ZZ",11],["698",1,"ZZ",11],["699",1,"2RS",11],["699",1,"HZZ",11],["699",1,"ZZ",11],["MF126",1,"ZZ",11],["MF128",1,"ZZ",11],["MF148",1,"ZZ",11],["MR104",1,"ZZ",11],["MR105",1,"2RS",11],["MR106",1,"ZZS",11],["MR126",1,"ZZ",11],["MR128",1,"ZZ",11],["MR128",1,"ZZS",11],["MR137",1,"ZZ",11],["MR148",1,"ZZ",11],["MR52",1,"ZZ",11],["MR63",1,"ZZ",11],["MR74",1,"ZZ",11],["MR84",1,"ZZ",11],["MR85",1,"ZZS",11],["R6",1,"ZZ",11],["R8",1,"ZZ",11],["SMF106",1,"ZZK24",11],["6011",2,"2ZR",1],["6307",2,"2ZR",1],["6308",2,"2ZR",1],["6310",2,"2ZR",1],["1.1/2X1.7/8X3/8",3,"513",7],["1.1/2X2X3/8",3,"513",7],["1.3/4X2.1/4X3/8",3,"513",7],["1.3/4X2.1/8X3/8",3,"513",7],["100X125X38.1",3,"780",7],["135X160X44.3",3,"780",7],["2.1/2X3X3/8",3,"513",7],["2.1/4X2.3/4X3/8",3,"513",7],["25X35X20.7",3,"780",7],["2X2.1/2X3/8",3,"513",7],["3.1/2X4X3/8",3,"513",7],["3/4X1X1/4",3,"513",7],["31X45X20.7",3,"780",7],["32X40X20.7",3,"780",7],["39X55X26.7",3,"780",7],["40X50X10",3,"601",7],["44X60X31.1",3,"780",7],["47X63X26.7",3,"780",7],["47X63X32.1",3,"780",7],["49X65X26.7",3,"780",7],["50X60X10",3,"601",7],["50X65X31.1",3,"780",7],["50X70X35.1",3,"780",7],["55X65X7.3",3,"605",7],["58X70X28.9",3,"780",7],["60X80X35.1",3,"780",7],["65X85X35.1",3,"780",7],["70X85X11.4",3,"605",7],["70X90X35.1",3,"780",7],["72X90X29.7",3,"780",7],["75X100X35.1",3,"780",7],["85X110X35.1",3,"780",7],["D-1.1/2",3,"520",20],["D-1.1/4",3,"520",20],["D-1.3/8",3,"520",20],["D-2.1/2",3,"520",20],["D-3/4",3,"520",20],["AS1730",4,"",19],["AS2542",4,"",19],["AS5070",4,"",19],["BA108",4,"ZOH",12],["BA1212",4,"ZOH",12],["BA1616",4,"ZOH",12],["BA1812",4,"ZOH",12],["BA1816",4,"ZOH",12],["BA2012",4,"ZOH",12],["BA2420",4,"ZOH",12],["BA45",4,"ZOH",12],["BA610",4,"ZOH",12],["BA66",4,"ZOH",12],["BA69",4,"ZOH",12],["BHA2020",4,"ZOH",12],["BR122016",4,"",12],["BR243320",4,"",12],["BR283720",4,"",12],["CF10",4,"B",5],["CF10",4,"BUU",5],["CF10",4,"VBUU",5],["CF10-1",4,"BUU",5],["CF10-1",4,"BUUR",5],["CF12",4,"B",5],["CF12",4,"BUU",5],["CF12",4,"VBR",5],["CF12-1",4,"B",5],["CF16",4,"B",5],["CF16",4,"BUU",5],["CF16",4,"BUUR",5],["CF18",4,"B",5],["CF18",4,"BUU",5],["CF18",4,"BUUR",5],["CF20",4,"B",5],["CF20",4,"BUU",5],["CF20-1",4,"B",5],["CF24",4,"B",5],["CF4",4,"B",5],["CF5",4,"B",5],["CF5",4,"BUU",5],["CF6",4,"B",5],["CF6",4,"BUU",5],["CF6",4,"BUUR",5],["CF8",4,"B",5],["CF8",4,"BUUR",5],["CR32",4,"UUR",5],["GE10",4,"E",16],["GE20",4,"ES",16],["GE20",4,"ES2RS",16],["GE25",4,"ES",16],["GE35",4,"ES2RS",16],["GE40",4,"ES",16],["GE50",4,"ES",16],["GE50",4,"ES2RS",16],["GE60",4,"ES",16],["GS1528",4,"",19],["GS2542",4,"",19],["IRT1222",4,"",9],["IRT1720",4,"",9],["IRT2530-1",4,"",9],["IRT2538-1",4,"",9],["IRT3020",4,"",9],["IRT3025",4,"",9],["IRT3030",4,"",9],["IRT4525",4,"",9],["LRT152013",4,"",9],["LRT152023",4,"",9],["LRT172213",4,"",9],["LRT202416",4,"",9],["LRT202517",4,"",9],["LRT222817",4,"",9],["LRT253017",4,"",9],["LRT283220",4,"",9],["LRT303517",4,"",9],["LRT303520",4,"",9],["LRT303530",4,"",9],["LRT354017",4,"",9],["LRT354020",4,"",9],["LRT354236",4,"",9],["LRT404530",4,"",9],["LRT404822",4,"",9],["LRT455222",4,"",9],["LRT708054",4,"",9],["LRT81011",4,"",9],["NAG4901",4,"UU",12],["NAG4902",4,"",12],["NAG4904",4,"UU",12],["NAG4905",4,"UU",12],["NART17",4,"UUR",12],["NART25",4,"UUR",12],["NAST10",4,"ZZ",12],["NAST12",4,"ZZ",12],["NAST20",4,"ZZ",12],["NAST25",4,"ZZ",12],["NAST25",4,"ZZUU",12],["NAST8",4,"ZZ",12],["NATA5902",4,"",12],["NATB5904",4,"",12],["NATB5905",4,"",12],["NAX1223",4,"Z",12],["NAX1725",4,"Z",12],["NAX2030",4,"Z",12],["NAX3530",4,"Z",12],["NBX2030",4,"",12],["NTB1528",4,"",12],["NTB1730",4,"",12],["NTB4565",4,"",12],["NTB5070",4,"",12],["PHS10",4,"A",15],["PHS12",4,"A",15],["PHS16",4,"A",15],["PHS16",4,"LA",15],["PHS20",4,"L",15],["PHS8",4,"A",15],["PHS8",4,"LA",15],["POS10",4,"A",15],["POS12",4,"LA",15],["POS14",4,"A",15],["POS16",4,"A",15],["POS16",4,"LA",15],["POS6",4,"A",15],["POS8",4,"A",15],["POS8",4,"LA",15],["RNA4900",4,"",12],["RNA4901",4,"",12],["RNA4902",4,"",12],["RNA4903",4,"",12],["RNA4904",4,"",12],["RNA4905",4,"",12],["RNA4906",4,"",12],["RNA4908",4,"",12],["RNA4909",4,"",12],["RNA4917",4,"",12],["RNA498",4,"",12],["RNA69/22",4,"",12],["RNA6901",4,"",12],["RNA6902",4,"",12],["RNA6905",4,"",12],["RNA6907",4,"",12],["RNA6911",4,"",12],["RNAST10",4,"",12],["TA1225",4,"Z",12],["TA1416",4,"Z",12],["TA1525",4,"Z",12],["TA1725",4,"Z",12],["TA2020",4,"Z",12],["TA2210",4,"Z",12],["TA2220",4,"Z",12],["TA2520",4,"Z",12],["TA2530",4,"Z",12],["TA2830",4,"Z",12],["TA3020",4,"Z",12],["TA3512",4,"Z",12],["TA3520",4,"Z",12],["TA4025",4,"Z",12],["TA4040",4,"Z",12],["TA5030",4,"Z",12],["TAF101712",4,"",12],["TAF121912",4,"",12],["TAF152316",4,"",12],["TAF162416",4,"",12],["TAF192716",4,"OG",12],["TAF192720",4,"",12],["TAF202820",4,"",12],["TAF243216",4,"",12],["TAF253320",4,"",12],["TAF304020",4,"",12],["TAF324220",4,"",12],["TAF354520",4,"",12],["TAF354530",4,"",12],["TAF455520",4,"",12],["TAF455530",4,"",12],["TAF506225",4,"",12],["TAF9011035",4,"",12],["TLA1010",4,"Z",12],["TLA1015",4,"Z",12],["TLA1210",4,"Z",12],["TLA1212",4,"Z",12],["TLA1312",4,"Z",12],["TLA1512",4,"Z",12],["TLA1516",4,"Z",12],["TLA1516",4,"ZOH",12],["TLA2012",4,"Z",12],["TLA2520",4,"Z",12],["TLA2520",4,"ZOH",12],["TLA2526",4,"Z",12],["TLA2816",4,"Z",12],["TLA3016",4,"Z",12],["TLA3020",4,"Z",12],["TLA3026",4,"Z",12],["TLA3520",4,"Z",12],["TLA4012",4,"Z",12],["TLA4020",4,"Z",12],["TLA4516",4,"Z",12],["TLAW2538",4,"Z",12],["WS1528",4,"",19],["WS2542",4,"",19],["1204",5,"",1],["1205",5,"",1],["1208",5,"K",1],["1209",5,"K",1],["1210",5,"K",1],["1211",5,"K",1],["16003",5,"",1],["16004",5,"",1],["16005",5,"",1],["16006",5,"",1],["16008",5,"",1],["16009",5,"",1],["16010",5,"",1],["16013",5,"",1],["16017",5,"",1],["2204",5,"",1],["2207",5,"",1],["2208",5,"",1],["2307",5,"",1],["28BHM3730",5,"",0],["30203",5,"JR",10],["30205",5,"JR",10],["30208",5,"JR",10],["30215",5,"JR",10],["30216",5,"JR",10],["30302",5,"JR",10],["30303",5,"DJR",10],["30303",5,"R",10],["30305",5,"DJR",10],["30306",5,"DJR",10],["30308",5,"DJR",10],["30309",5,"JR",10],["30310",5,"DSR",10],["30TAG12",5,"",0],["32004",5,"JR",10],["32015",5,"JR",10],["32016",5,"JR",10],["322/32",5,"",0],["32205",5,"JR",10],["32206",5,"JR",10],["32211",5,"JR-1",10],["32306",5,"JR",10],["32307",5,"JR",10],["32308",5,"JR",10],["32311",5,"JR",10],["32312",5,"J",10],["32KB02",5,"",10],["332/28",5,"JR",10],["51101",5,"",18],["51104",5,"",18],["51105",5,"",18],["51111",5,"",18],["5203",5,"ZZ",1],["5204",5,"2RS",1],["5206",5,"ZZ",1],["5210",5,"",1],["5305",5,"",1],["57072J-9",5,"",10],["57160LFT",5,"",10],["57307YA2",5,"",10],["57407/32008J",5,"",10],["60/22",5,"",1],["60/22",5,"2RS",1],["60/28",5,"",1],["60/28",5,"RS1NR",1],["60/32",5,"",1],["60/32",5,"2RS",1],["6000",5,"",1],["6001",5,"",1],["6001",5,"2RSC3",1],["6001",5,"C3",1],["6002",5,"2RS",1],["6003",5,"",1],["6003",5,"2RSC3",1],["6004",5,"2RSC3FG",1],["6004",5,"2RSFG",1],["6004",5,"ZZ",1],["6005",5,"2RSC3",1],["6005",5,"ZZ",1],["6006",5,"",1],["6006",5,"2RS",1],["6006",5,"NR",1],["6008",5,"C3",1],["6009",5,"",1],["6011",5,"",1],["6011",5,"2RS",1],["6012",5,"2RS",1],["6012",5,"ZZ",1],["6013",5,"",1],["6013",5,"2RS",1],["6013",5,"ZZ",1],["6014",5,"ZZ",1],["62/22",5,"",1],["62/22",5,"2RS",1],["62/22",5,"2RSC3",1],["62/22",5,"C3",1],["62/22",5,"ZZ",1],["62/28",5,"",1],["62/28W2RKC4",5,"",1],["6200",5,"",1],["6200",5,"ZZ",1],["6201",5,"",1],["6201",5,"C3",1],["6201",5,"ZZ",1],["6203",5,"ZZ",1],["6204",5,"",1],["6204",5,"2RS",1],["6204",5,"ZZ",1],["6205",5,"",1],["6205",5,"C3",1],["6205",5,"ZNR",1],["6206",5,"",1],["6206",5,"2RSCMFG",1],["6206",5,"C3",1],["6207",5,"",1],["6207",5,"C3",1],["6207",5,"ZZ",1],["6208",5,"ZZ",1],["6209",5,"",1],["6209",5,"ZZ",1],["6210",5,"",1],["6213",5,"",1],["62TMK20-1",5,"",0],["63/22",5,"C3",1],["63/22",5,"NRC3",1],["63/28",5,"",1],["63/28",5,"2RS",1],["63/28",5,"C3",1],["63/28",5,"NR",1],["6300",5,"ZZ",1],["6301",5,"ZZ",1],["6302",5,"ZZ",1],["6303",5,"C3",1],["6304",5,"C3",1],["6304",5,"NRC3",1],["6305",5,"ZZ",1],["6306",5,"",1],["6306",5,"C3",1],["6306",5,"ZZ",1],["6308",5,"C3",1],["6309",5,"",1],["6310",5,"",1],["6310",5,"ZZ",1],["6311",5,"",1],["6311",5,"2RS",1],["6311",5,"ZZ",1],["6312",5,"2RS",1],["6312",5,"ZZC3",1],["6406",5,"ZZ",1],["6407",5,"",1],["7009",5,"FY",1],["7307",5,"B",1],["83A170C4",5,"",0],["BM283930A",5,"",12],["K3984/3920",5,"",8],["NF207",5,"",6],["NF304",5,"",6],["NF310",5,"",6],["NJ205",5,"RAG",6],["NJ206",5,"RAG",6],["NJ308",5,"RAG",6],["ST2749",5,"",0],["T45E",5,"",0],["1.1/2X1.7/8X1/4",6,"IDI",7],["100.5X111X4.9(B)",6,"ROI",4],["100X115X12",6,"SPGW",7],["100X115X9",6,"ISI",7],["105X120X12",6,"SPGW",7],["106X120X8.5",6,"OSI",7],["10X17X5/6.5",6,"LBH",7],["115X150X15",6,"Y",7],["12X17X3.5",6,"MUNI",7],["12X20X4.5/6",6,"LBH",20],["12X22X7.5/8.55",6,"SVY",13],["13X19X4",6,"MUNI",7],["14X22X5.7",6,"SVI",7],["16X24X4.5/6",6,"LBH",20],["18.62X25.15X4.2",6,"IUH",7],["2.1/2X3X3/8",6,"IDI",7],["2.1/4X2.3/4X3/8",6,"IDI",7],["20X28X5",6,"USH",7],["24.7X31.7X3.5",6,"ORI",7],["25X33X4.5/6",6,"LBH",20],["25X33X5",6,"ISI",7],["25X35X6",6,"IDI",7],["25X40X12",6,"OUY",7],["25X40X12(Y)",6,"OUY",7],["29.7X36.7X3.5",6,"ORI",7],["3.1/4X3.3/4X3/8",6,"IDI",7],["30X40X3",6,"SRI",4],["30X40X6",6,"ISI",7],["30X40X8",6,"IDI",7],["30X43X10",6,"IDI",7],["30X52X10",6,"SCJY",13],["32X42X6",6,"IDI",7],["32X48X10",6,"IDI",7],["34.7X41.7X3.5",6,"ORI",7],["35X43X5/6.5",6,"LBH",20],["35X43X5/6.5",6,"LBI",20],["35X45X10",6,"UPI",7],["35X45X6",6,"ISI",7],["35X45X6",6,"USH",7],["35X45X7",6,"IDI",7],["35X45X8",6,"IDI",7],["35X50X12",6,"OUY",7],["35X50X9",6,"IDI",7],["35X55X12",6,"TCN",13],["35X55X9X10.3",6,"TCZ",13],["35X60X15.5",6,"OUY",7],["3X3.1/2X3/8",6,"IDI",7],["40X48X5/6.5",6,"LBH",20],["40X50X3",6,"HBI",4],["40X50X6",6,"ISI",7],["40X50X6",6,"USH",7],["40X50X8",6,"IDI",7],["40X55X10",6,"IDI",7],["44.07X58.49X2.92",6,"HBI",4],["45X55X3",6,"HBI",4],["45X55X6",6,"ISI",7],["45X55X6",6,"OSI",7],["45X55X7",6,"IDI",7],["45X55X7",6,"IUH",7],["45X60X10",6,"IDI",7],["45X60X9",6,"IDI",7],["45X68X12",6,"TCV",13],["45X70X15.5",6,"OUY",7],["50X58X5/6.5",6,"DSI",20],["50X58X5/6.5",6,"LBH",20],["50X60X6",6,"ISI",7],["50X60X6",6,"OSI",7],["50X63X10",6,"IUH",7],["50X65X10",6,"IDI",7],["50X65X9",6,"IDI",7],["50X72X9/10.3",6,"TCZ",13],["53X63X6",6,"OSI",7],["55X65X6",6,"IUH",7],["55X68X10",6,"IDI",7],["55X68X10",6,"IUH",7],["55X70.5X6(B)",6,"HBY",4],["55X70X10",6,"IDI",7],["55X70X9",6,"IDI",7],["55X75X12",6,"IDI",7],["60X70X4.9",6,"ROI",4],["60X70X4.9(B)",6,"ROI",4],["60X70X6",6,"OSI",7],["60X70X6",6,"USH",7],["60X70X8",6,"IDI",7],["60X73X10",6,"IDI",7],["60X73X10",6,"IUH",7],["60X75X10",6,"IDI",7],["60X75X12",6,"IDI",7],["60X75X9",6,"IDI",7],["60X80X12",6,"IDI",7],["61X71X6",6,"OSI",7],["65X75X8",6,"IDI",7],["65X78X10",6,"IDI",7],["65X78X10",6,"IUH",7],["65X80X12",6,"IDI",7],["65X80X12.5",6,"OUY",7],["65X80X9",6,"IDI",7],["70.5X81X4.9",6,"ROI",4],["70X80X4.9(B)",6,"CSI",4],["70X80X6",6,"ISI",7],["70X80X8",6,"IDI",7],["70X83X10",6,"IUH",7],["70X85X9",6,"IDI",7],["70X85X9",6,"IUH",7],["70X90X12",6,"IDI",7],["75X85X6",6,"ISI",7],["75X88X10",6,"IDI",7],["75X88X10",6,"IUH",7],["75X90X10",6,"IDI",7],["75X90X9",6,"IDI",7],["75X90X9",6,"ODI",7],["75X95X12",6,"IDI",7],["80.5X91X4.9",6,"CSI",4],["80.5X91X4.9",6,"ROI",4],["80.5X91X4.9(B)",6,"CSI",4],["80X100X12",6,"IDI",7],["80X100X13",6,"OUY",7],["80X90X4.5",6,"SPNRI",4],["80X90X8",6,"IDI",7],["80X93X10",6,"IDI",7],["80X93X10",6,"IUH",7],["80X95X10",6,"IDI",7],["80X95X9",6,"IDI",7],["85X100.5X6",6,"HBY",4],["85X100X10",6,"IDI",7],["85X100X10",6,"IUH",7],["85X100X9",6,"ISI",7],["85X100X9",6,"USH",7],["85X105X12",6,"IDI",7],["90.5X101X4.9",6,"CSI",4],["90.5X101X4.9",6,"ROI",4],["90.5X101X4.9(B)",6,"CSI",4],["90X100X4.5 (U641)",6,"SPNRI",4],["90X105X10",6,"IUH",7],["90X105X9",6,"ISI",7],["90X110X12",6,"IDI",7],["90X110X12.5",6,"OUY",7],["95X110X10",6,"IDI",7],["95X110X9",6,"ISI",7],["95X110X9",6,"IUH",7],["22209",7,"EAE4C3",17],["22312",7,"EAE4C3",17],["25TAC62CSUHPN7C",7,"",2],["32008",7,"XJ",10],["32008",7,"XJA2",10],["32306",7,"AN",10],["32TAG12",7,"",0],["51106",7,"",18],["6004",7,"ZZ",1],["6900",7,"ZZ",1],["6904",7,"ZZ",1],["6908",7,"DDU",1],["6909",7,"ZZ",1],["7005",7,"CTYNSULP4",1],["7908",7,"CTYNSULP4",1],["BL311",7,"NR",0],["FC20",7,"",14],["FC25",7,"",14],["FCB20",7,"",14],["VTAA19Z-4",7,"",0],["30202",8,"",10],["30203",8,"",10],["30205",8,"",10],["30207",8,"",10],["30208",8,"",10],["30307",8,"D",10],["30313",8,"D",10],["32004",8,"X",10],["32005",8,"X",10],["32204",8,"",10],["5205",8,"S",1],["60/28",8,"ZZ",1],["6003",8,"LLU",1],["6004",8,"LLUC3",1],["6005",8,"LLU",1],["6005",8,"ZZ",1],["6200",8,"LLBC3",1],["6201",8,"LLB",1],["6201",8,"ZZ",1],["6202",8,"LLBC3",1],["6205",8,"",1],["6205",8,"ZZNR",1],["6206",8,"LLU",1],["6206",8,"LLUC3",1],["6207",8,"ZZ",1],["6208",8,"ZZ",1],["6209",8,"ZZ",1],["6211",8,"C3",1],["6302",8,"",1],["6304",8,"LLU",1],["6305",8,"ZZC3",1],["6306",8,"",1],["6306",8,"LLU",1],["6306",8,"ZZ",1],["6307",8,"LLU",1],["6307",8,"LLUC3",1],["6307",8,"ZZ",1],["6307",8,"ZZC3",1],["6308",8,"C3",1],["6308",8,"ZZ",1],["6308",8,"ZZC3",1],["6312",8,"ZZC3",1],["6808",8,"JRLLU",1],["6901",8,"",1],["NJ206",8,"ET2XC3",6],["UC206",8,"D1",3],["UCF207",8,"D1",3],["UCP207",8,"104D1",3],["UELP309",8,"111D1W3",3],["UKP211",8,"D1",3],["100X115X9",9,"SKY",7],["110X125X9",9,"SKY",7],["115X130X8.5",9,"SKY",7],["120X135X9",9,"SKY",7],["145X160X9",9,"SKY",7],["22X30X5",9,"SKY",7],["30X40X6",9,"SKY",7],["30X42X5.8/7.7",9,"SCK",20],["35X45X6",9,"SKY",7],["40X50X6",9,"SKY",7],["45X55X6",9,"SKY",7],["50X60X6",9,"SKY",7],["50X62X6.8/8.7",9,"SCK",20],["60X70X6",9,"SKY",7],["85X100X9",9,"SKY",7],["90X105X9",9,"SKY",7]]};
 
-    // Seal descriptions for Main Group classification (261 SEALS vs 504 BEARINGS)
     const SEAL_DESCS = ['HYDRAULIC SEAL', 'WIPER SEAL / DUST SEAL', 'BUFFER SEAL', 'OIL SEAL'];
 
-    // Hydrate normalized item objects (no quantities, no bin codes, no prices)
+    // Hydrate normalized item objects (เพิ่มฟิลด์ status ค่าเริ่มต้นเป็น 'พร้อมส่ง')
     const ALL_ITEMS = INVENTORY_DATA.items.map((row, idx) => {
       const partNo = row[0];
       const brand = INVENTORY_DATA.brands[row[1]];
@@ -952,15 +956,82 @@
       const mainGroup = SEAL_DESCS.includes(desc) ? 'SEALS' : 'BEARINGS';
       const fullPart = type ? `${partNo} ${type}` : partNo;
       const searchStr = `${partNo} ${type} ${fullPart} ${brand} ${desc}`.toLowerCase();
-      return { id: idx, partNo, brand, type, desc, mainGroup, fullPart, searchStr };
+      return { id: idx, partNo, brand, type, desc, mainGroup, fullPart, searchStr, status: 'พร้อมส่ง' };
     });
+
+    // Helper: ดึงข้อมูลสถานะล่าสุดจาก Google Sheets CSV
+    async function syncStockFromGoogleSheets() {
+      if (!STOCK_CSV_URL || !STOCK_CSV_URL.startsWith('http')) return;
+      try {
+        const res = await fetch(STOCK_CSV_URL + (STOCK_CSV_URL.includes('?') ? '&' : '?') + '_t=' + Date.now());
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const lines = csvText.trim().split(/\r?\n/);
+        if (lines.length < 2) return;
+
+        // สร้าง Map จากคอลัมน์ Part Number | Brand | Type | Status
+        const statusMap = {};
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+          const partNo = (cols[0] || '').toUpperCase();
+          const brand = (cols[1] || '').toUpperCase();
+          const type = (cols[2] || '').toUpperCase();
+          const status = cols[3] || '';
+          if (!partNo || !status) continue;
+
+          // รองรับการจับคู่ทั้งแบบตรง Part+Brand+Type และแบบ Part+Brand
+          statusMap[`${partNo}|${brand}|${type}`] = status;
+          if (!statusMap[`${partNo}|${brand}`]) {
+            statusMap[`${partNo}|${brand}`] = status;
+          }
+        }
+
+        let updatedCount = 0;
+        ALL_ITEMS.forEach(item => {
+          const k1 = `${item.partNo.toUpperCase()}|${item.brand.toUpperCase()}|${item.type.toUpperCase()}`;
+          const k2 = `${item.partNo.toUpperCase()}|${item.brand.toUpperCase()}`;
+          const newStatus = statusMap[k1] || statusMap[k2];
+          if (newStatus) {
+            item.status = newStatus;
+            updatedCount++;
+          }
+        });
+
+        if (updatedCount > 0) {
+          renderCatalog();
+        }
+      } catch (err) {
+        console.warn('ไม่สามารถดึงข้อมูลสต็อคจาก Google Sheets ได้:', err);
+      }
+    }
+
+    // Helper: แสดงป้ายสถานะ (Badge) ตามข้อความสถานะ
+    function getStatusBadgeHtml(statusText) {
+      const s = (statusText || '').trim();
+      if (s.includes('ใกล้หมด')) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  ใกล้หมดแล้ว
+                </span>`;
+      }
+      if (s.includes('สอบถาม') || s.includes('หมด') || s.includes('Pre-order')) {
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                  ติดต่อสอบถาม
+                </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-[11px] font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-linegreen"></span>
+                พร้อมส่ง
+              </span>`;
+    }
 
     // 2. Catalog State (Table View ONLY, 30 items per page)
     let state = {
       q: '',
       brand: 'all',
       cat: 'all',
-      mainGroupFilter: 'ALL', // 'ALL' | 'BEARINGS' | 'SEALS'
+      mainGroupFilter: 'ALL',
       page: 1
     };
 
@@ -1019,7 +1090,6 @@
         });
       });
 
-      // Populate 21-item Category Dropdown
       const descCounts = {};
       ALL_ITEMS.forEach(item => {
         descCounts[item.desc] = (descCounts[item.desc] || 0) + 1;
@@ -1033,7 +1103,7 @@
       });
     }
 
-    // 4. Read URL Query Parameters on Load (?q=...&brand=...&group=...)
+    // 4. Read URL Query Parameters on Load
     function loadStateFromUrl() {
       const params = new URLSearchParams(window.location.search);
       const qParam = params.get('q');
@@ -1077,9 +1147,7 @@
         else url.searchParams.delete('group');
 
         window.history.replaceState({}, '', url.toString());
-      } catch (e) {
-        // Ignore in sandboxed iframe environments
-      }
+      } catch (e) {}
     }
 
     // 5. Filter & Render Table Only
@@ -1095,7 +1163,6 @@
     }
 
     function updateFilterUi() {
-      // Main Group Pill Styles
       document.querySelectorAll('.group-pill').forEach(btn => {
         const isActive = btn.getAttribute('data-group') === state.mainGroupFilter;
         btn.className = isActive
@@ -1103,7 +1170,6 @@
           : 'group-pill px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-white text-slate-700 border border-slate-200 hover:border-indblue hover:text-navy';
       });
 
-      // Brand Pill Styles
       document.querySelectorAll('.brand-pill').forEach(btn => {
         const isActive = btn.getAttribute('data-brand') === state.brand;
         btn.className = isActive
@@ -1174,10 +1240,7 @@
             </td>
             <td class="py-3.5 px-4 text-slate-600 text-xs">${escapeHtml(item.desc)}</td>
             <td class="py-3.5 px-4 whitespace-nowrap">
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 text-[11px] font-semibold">
-                <span class="w-1.5 h-1.5 rounded-full bg-linegreen"></span>
-                พร้อมส่ง
-              </span>
+              ${getStatusBadgeHtml(item.status)}
             </td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <button type="button" onclick="prefillRfqRow('${safePart}', '${safeBrand}', '${safeDesc}')"
@@ -1465,10 +1528,11 @@
       }
     });
 
-    // Initialize Catalog on Load
+    // Initialize Catalog on Load & Sync with Google Sheets
     initFilters();
     loadStateFromUrl();
     renderCatalog();
+    syncStockFromGoogleSheets();
   </script>
 </body>
 </html>
