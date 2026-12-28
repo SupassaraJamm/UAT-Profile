@@ -1009,13 +1009,13 @@
     function getStatusBadgeHtml(statusText) {
       const s = (statusText || '').trim();
       if (s.includes('เหลือน้อย') || s.includes('ใกล้หมด')) {
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            สินค้าเหลือน้อย
-          </span>`;
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                  สินค้าเหลือน้อย
+                </span>`;
       }
       if (s.includes('สอบถาม') || s.includes('หมด') || s.includes('Pre-order')) {
-      return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-semibold">
                   <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
                   ติดต่อสอบถาม
                 </span>`;
